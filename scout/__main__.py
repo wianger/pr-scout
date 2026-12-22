@@ -126,7 +126,8 @@ def find_issues(cfg: dict, state: dict, now: datetime, warnings: list[str]) -> l
         if (v := cached(c)) and v.get("keep_out"):
             r = c["repo_conf"]
             judged.append({**v, "repo": r["name"], "url": c["url"], "title": c["raw"]["title"], "jobs": r["jobs"],
-                           "policy": r.get("policy"), "health": state["health"][r["name"]]})
+                           "policy": r.get("policy"),
+                           "tried": "、".join(f"#{p['number']}" for p in issues.dead_prs(c["raw"])), "health": state["health"][r["name"]]})
     return pick(judged, rules)
 
 

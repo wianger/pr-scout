@@ -36,6 +36,11 @@ def issue(title="Data race in pool", body="It crashes.", labels=(), comments=(),
             "timelineItems": {"nodes": list(links)}}
 
 
+def dead(closer):
+    return {"source": {"number": 9, "state": "CLOSED", "author": user("new"), "comments": {"nodes": [comment("no")]},
+                       "closed": {"nodes": [{"actor": user(closer)}]}}}
+
+
 def pr(state="MERGED", labels=(), author="new", days=60, took=2):
     return {"number": 1, "merged": state == "MERGED", "state": state, "createdAt": ago(days),
             "closedAt": ago(days - took), "author": user(author), "authorAssociation": "CONTRIBUTOR",
@@ -74,7 +79,16 @@ class Issues(unittest.TestCase):
     def test_taken(self):
         self.assertTrue(self.reject(assigned=1))
         self.assertTrue(self.reject(links=[{"source": {"number": 9, "state": "OPEN"}}]))
-        self.assertIsNone(self.reject(links=[{"source": {"number": 9, "state": "CLOSED"}}, {"source": {}}]))
+        self.assertIsNone(self.reject(links=[dead("new"), dead("stale[bot]"), {"source": {}}]))
+
+    def test_maintainer_closed_an_earlier_pr(self):
+        self.assertEqual(self.reject(links=[dead("boss")]), "维护者关过 PR #9")
+        self.assertEqual([p["by"] for p in issues.dead_prs(issue(links=[dead("new")]))], ["author"])
+
+    def test_author_has_a_fix_even_inside_a_quote(self):
+        self.assertTrue(self.reject(body="> I have a candidate fix, may it be marked actionable so I can open a PR?"))
+        self.assertTrue(self.reject(body="I have a working patch locally."))
+        self.assertIsNone(self.reject(body="We have a cache. It needs a fix."))
 
     def test_claims(self):
         for s in ("I'd like to work on this", "Can I take this?", "/assign", "I'm working on it",
@@ -208,7 +222,7 @@ class App(unittest.TestCase):
 
     def test_mail_escapes_and_sends(self):
         h = {"merge_rate": 0.5, "merged": 5, "newcomer_prs": 10, "median_days": 2}
-        item = {"repo": "x/y", "url": "https://e/1", "title": "<script>x</script>", "health": h, "jobs": "j", "policy": None,
+        item = {"repo": "x/y", "url": "https://e/1", "title": "<script>x</script>", "health": h, "jobs": "j", "policy": None, "tried": "#9",
                 **JUDGED}
         html, text = mail.render([item], [], None, [])
         self.assertNotIn("<script>", html)

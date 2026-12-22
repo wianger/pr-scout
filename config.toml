@@ -50,7 +50,7 @@ jobs = "国内 172 个岗位（34 家公司）提到，海外 40 个；美团、
 name = "pytorch/pytorch"
 core = true
 jobs = "国内 386 个岗位（74 家公司）提到，海外 81 个；DeepSeek 点名“在 PyTorch 等大型开源软件中有深度贡献”"
-labels = ["good first issue", "actionable", "module: cuda", "oncall: pt2"]
+labels = ["actionable", "good first issue"]   # 它只收有 actionable 标签的 issue 的 PR
 policy = "有单独的 AI_POLICY.md，AI 生成的内容必须标明"
 
 [[repos]]

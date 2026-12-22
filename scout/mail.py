@@ -32,7 +32,8 @@ def render(items: list[dict], mine: list[dict], repos: list[dict] | None, warnin
         head("今天值得看的 issue")
         for i in items:
             rows = [("为什么", i["why"]), ("简历可写", i["resume_line"]), ("第一步", i["first_step"]),
-                    ("工作量", i["effort"]), ("风险", i["risk"]), ("招聘", i["jobs"]), ("AI 政策", i["policy"]),
+                    ("工作量", i["effort"]), ("风险", i["risk"]),
+                    ("提过的 PR", i["tried"] and i["tried"] + " 没合并就关了，动手前先看原因"), ("招聘", i["jobs"]), ("AI 政策", i["policy"]),
                     ("分项", f"简历 {i['resume']:g} · 契合 {i['fit']:g} · 把握 {i['feasible']:g}")]
             rows = [(k, v) for k, v in rows if v]
             html.append(
