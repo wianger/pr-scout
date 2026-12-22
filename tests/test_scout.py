@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 from scout import __main__ as app
-from scout import github, health, issues, llm, mail, mine
+from scout import github, health, issues, llm, mail, mine, render
 
 NOW = datetime(2026, 12, 22, tzinfo=UTC)
 RULES = {"starter_max_age_days": 180, "max_age_days": 30, "max_comments": 20, "claim_expires_days": 21,
@@ -224,8 +224,15 @@ class App(unittest.TestCase):
         h = {"merge_rate": 0.5, "merged": 5, "newcomer_prs": 10, "median_days": 2}
         item = {"repo": "x/y", "url": "https://e/1", "title": "<script>x</script>", "health": h, "jobs": "j", "policy": None, "tried": "#9",
                 **JUDGED}
-        html, text = mail.render([item], [], None, [])
-        self.assertNotIn("<script>", html)
+        todo = {"repo": "x/z", "number": 1, "title": "t<b>", "url": "u", "kind": "conflict", "todo": "rebase"}
+        repo = {"name": "x/r", "health": h, "ok": False, "why": "低", "jobs": "j"}
+        html, text = render.render([item], [todo], [repo], ["w<i>"], date(2026, 12, 22))
+        for bad in ("<script>", "t<b>", "w<i>"):
+            self.assertNotIn(bad, html)
+        for part in ("x/z", "x/r", "https://e/1", "#9", "rebase"):
+            self.assertIn(part, html)
+            self.assertIn(part, text)
+        self.assertIn("没有新的 issue", render.render([], [todo], None, [], date(2026, 12, 22))[0])
         with mock.patch("smtplib.SMTP_SSL") as smtp, mock.patch.dict(os.environ, SMTP_USER="a@b.c", SMTP_PASSWORD="p"):
             mail.send({"host": "h", "port": 465}, "主题", html, text)
             msg = smtp.return_value.__enter__.return_value.send_message.call_args[0][0]

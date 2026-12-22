@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-from . import health, issues, llm, mail, mine
+from . import health, issues, llm, mail, mine, render
 from .github import GitHubError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -175,7 +175,7 @@ def main() -> int:
     for w in warnings:
         print("警告：", w, file=sys.stderr)
 
-    html, text = mail.render(items, todo, repos, warnings)
+    html, text = render.render(items, todo, repos, warnings, today)
     if args.dry_run:
         (ROOT / "preview.html").write_text(html, encoding="utf-8")
         if os.environ.get("GITHUB_ACTIONS"):  # 公开仓库的日志谁都能看，只打印分数和链接
