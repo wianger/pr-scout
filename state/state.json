@@ -191,6 +191,11 @@
    "on": "2026-12-22",
    "score": 4.0
   },
+  "https://github.com/ai-dynamo/dynamo/issues/21377": {
+   "comments": 0,
+   "on": "2026-12-22",
+   "score": 6.0
+  },
   "https://github.com/ai-dynamo/nixl/issues/2903": {
    "comments": 0,
    "on": "2026-12-22",
@@ -502,7 +507,7 @@
    "score": 6.0
   },
   "https://github.com/llvm/llvm-project/issues/255303": {
-   "comments": 0,
+   "comments": 1,
    "on": "2026-12-22",
    "score": 6.0
   },
