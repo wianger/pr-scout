@@ -1,0 +1,120 @@
+github_user = "wianger"
+
+[rules]
+# 仓库门槛：看从没在该仓库合并过代码的人，30–120 天前提的 PR。不达标的自动暂停，每周重测，恢复后自动启用
+min_merge_rate = 0.25
+min_merge_rate_core = 0.12   # core = true 的仓库：招聘反复点名，难合一些也值得
+min_newcomer_prs = 8
+max_median_days = 21
+health_refresh_days = 7
+# issue 门槛
+max_age_days = 30            # 普通 issue 最多开了多久
+starter_max_age_days = 180   # good first issue / help wanted 可以更旧
+max_comments = 20
+claim_expires_days = 21      # 认领后这么久没出 PR，就当作放弃
+# 邮件
+max_items = 5
+max_per_repo = 2
+min_score = 7.0              # DeepSeek 综合分
+max_judged = 300             # 每次最多让模型读多少个
+
+[mine]
+idle_days = 7                # 自己的外部 PR 多久没动静就提醒
+remind_every_days = 5
+exclude_owners = ["RecStore"]
+
+[llm]
+url = "https://api.deepseek.com/v1/chat/completions"
+model = "deepseek-flash"
+
+[smtp]
+host = "smtp.qq.com"
+port = 465
+
+# jobs：岗位统计见 docs/jobs.md（2026-12-22）。policy：该仓库对 AI 辅助的要求，提 PR 前以原文为准
+# 看过但没加：NCCL（新人合并率 1%）、3FS（7%）、CUTLASS（9%）、slime（9%）、mem0（2%）；
+# llm-compressor、ktransformers 没有岗位提到；faiss、liburing、IREE 很少
+
+[[repos]]
+name = "vllm-project/vllm"
+core = true
+jobs = "国内 238 个岗位（44 家公司）提到，海外 57 个；美团、腾讯、Moonshot 等点名它的贡献者"
+policy = "PR 描述里要披露 AI 辅助"
+
+[[repos]]
+name = "sgl-project/sglang"
+core = true
+jobs = "国内 172 个岗位（34 家公司）提到，海外 40 个；美团、腾讯、阶跃等点名它的贡献者"
+
+[[repos]]
+name = "pytorch/pytorch"
+core = true
+jobs = "国内 386 个岗位（74 家公司）提到，海外 81 个；DeepSeek 点名“在 PyTorch 等大型开源软件中有深度贡献”"
+labels = ["good first issue", "actionable", "module: cuda", "oncall: pt2"]
+policy = "有单独的 AI_POLICY.md，AI 生成的内容必须标明"
+
+[[repos]]
+name = "NVIDIA/Megatron-LM"
+core = true
+jobs = "国内 127 个岗位（32 家公司）提到；Moonshot、美团、阿里 Qwen 点名它的贡献者"
+
+[[repos]]
+name = "triton-lang/triton"
+core = true
+jobs = "国内 95 个岗位（36 家公司）提到（部分可能指 Triton Inference Server）；Moonshot、寒武纪点名它的贡献者"
+
+[[repos]]
+name = "tile-ai/tilelang"
+core = true
+jobs = "国内 27 个岗位（11 家公司）提到；DeepSeek、Moonshot 直接点名"
+policy = "欢迎 AI 辅助，提交者负责"
+
+[[repos]]
+name = "llvm/llvm-project"
+core = true
+jobs = "MLIR：国内 52 个岗位（25 家公司）；LLVM：35 个（16 家）；DeepSeek 点名 LLVM 贡献"
+labels = ["mlir:gpu", "mlir", "backend:NVPTX", "good first issue"]
+policy = "AI 使用要披露，PR 描述必须自己写"
+
+[[repos]]
+name = "NVIDIA/TensorRT-LLM"
+core = true
+jobs = "国内 148 个岗位（45 家公司）提到 TensorRT 或 TensorRT-LLM，海外 43 个"
+policy = "提交要 DCO 签名，签名里不要写 AI 工具"
+
+[[repos]]
+name = "verl-project/verl"
+core = true
+jobs = "国内 25 个岗位（10 家公司）提到；美团、Moonshot 点名它的贡献者"
+
+[[repos]]
+name = "deepspeedai/DeepSpeed"
+core = true
+jobs = "国内 108 个岗位（31 家公司）提到；阶跃、无问芯穹点名它的贡献者"
+
+[[repos]]
+name = "kvcache-ai/Mooncake"
+jobs = "国内 10 个岗位（7 家公司）提到，总量不大：阿里 KVCache 存储岗把给它提 PR 列为加分项"
+policy = "用了 AI 要披露，且本人逐行审过"
+
+[[repos]]
+name = "ai-dynamo/nixl"
+jobs = "国内 4 个岗位（3 家公司）提到；阿里云 KVCacheStore 岗点名有它的开发经验者优先"
+
+[[repos]]
+name = "LMCache/LMCache"
+jobs = "国内 5 个岗位（4 家公司）、海外 3 个提到，集中在 KV cache 岗位"
+policy = "AI 辅助的 PR 必须先开 draft 并附 explainer"
+
+[[repos]]
+name = "ai-dynamo/dynamo"
+jobs = "国内 5 个、海外 10 个岗位提到；主要是 Rust"
+
+[[repos]]
+name = "apache/tvm"
+jobs = "国内 53 个岗位（26 家公司）提到，集中在 AI 编译器岗位"
+
+[[repos]]
+name = "ggml-org/llama.cpp"
+jobs = "国内 10 个岗位（7 家公司）提到，多为端侧推理"
+policy = "如实填写 PR 模板里的 AI 使用说明"

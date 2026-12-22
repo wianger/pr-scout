@@ -1,0 +1,75 @@
+"""GitHub GraphQL 客户端：只读，只用标准库。"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import threading
+import time
+import urllib.error
+import urllib.request
+from functools import lru_cache
+
+API = "https://api.github.com/graphql"
+_token_lock = threading.Lock()
+
+
+class GitHubError(RuntimeError):
+    pass
+
+
+@lru_cache(maxsize=1)
+def _load_token() -> str:
+    if t := os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"):
+        return t
+    try:
+        return subprocess.run(["gh", "auth", "token"], capture_output=True,
+                              text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError) as e:
+        raise GitHubError("没有 GitHub token：设置 GITHUB_TOKEN 或先 gh auth login") from e
+
+
+def token() -> str:
+    with _token_lock:  # 多个线程同时启动时，只取一次
+        return _load_token()
+
+
+def graphql(query: str, attempts: int = 4) -> dict:
+    """返回 data。部分字段出错时也抛异常：宁可报错，也不拿残缺数据当结论。"""
+    body = json.dumps({"query": query}).encode()
+    last = ""
+    for i in range(attempts):
+        if i:
+            time.sleep(4 * 2 ** (i - 1))
+        req = urllib.request.Request(API, body, {
+            "Authorization": f"Bearer {token()}", "Content-Type": "application/json",
+            "User-Agent": "pr-scout"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                out = json.load(r)
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}: {e.read()[:200]!r}"
+            if e.code in (400, 401, 404):
+                break
+            continue
+        except (OSError, ValueError) as e:
+            last = str(e)
+            continue
+        if not out.get("errors"):
+            return out["data"]
+        last = "; ".join(x.get("message", "?") for x in out["errors"][:3])
+        if any(x.get("type") == "NOT_FOUND" for x in out["errors"]):
+            break
+    raise GitHubError(last)
+
+
+def quote(s: str) -> str:
+    return json.dumps(s, ensure_ascii=False)
+
+
+def is_bot(author: dict | None) -> bool:
+    if not author:
+        return False
+    login = author.get("login", "").lower()
+    return author.get("__typename") == "Bot" or login.endswith(("bot", "[bot]")) \
+        or login in {"claassistant", "copilot", "codecov-commenter"}

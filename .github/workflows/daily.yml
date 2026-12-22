@@ -1,0 +1,53 @@
+name: daily
+
+on:
+  schedule:
+    # 准点触发靠 cron-job.org（见 README）。这里只兜底：实测会晚 6–9 小时，当天跑过会自动跳过
+    - cron: "23 0 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只跑不发邮件"
+        type: boolean
+        default: false
+      force:
+        description: "今天跑过也再跑一次"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # 写回 state/
+
+concurrency:
+  group: daily
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE: ${{ secrets.PROFILE }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then python -m scout --dry-run
+          elif [ "$FORCE" = "true" ]; then python -m scout
+          else python -m scout --only-if-missed; fi
+      - name: Save state
+        run: |
+          git config user.name "pr-scout"
+          git config user.email "pr-scout@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet || { git commit -qm "chore: state"; git pull -q --rebase; git push -q; }

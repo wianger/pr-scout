@@ -1,0 +1,152 @@
+{
+ "health": {
+  "LMCache/LMCache": {
+   "measured_at": "2026-12-22",
+   "median_days": 4.7,
+   "merge_rate": 0.274,
+   "merged": 20,
+   "newcomer_authors": 53,
+   "newcomer_prs": 73,
+   "still_open": 21
+  },
+  "NVIDIA/Megatron-LM": {
+   "measured_at": "2026-12-22",
+   "median_days": 13.6,
+   "merge_rate": 0.2,
+   "merged": 14,
+   "newcomer_authors": 36,
+   "newcomer_prs": 70,
+   "still_open": 21
+  },
+  "NVIDIA/TensorRT-LLM": {
+   "measured_at": "2026-12-22",
+   "median_days": 13.0,
+   "merge_rate": 0.111,
+   "merged": 3,
+   "newcomer_authors": 15,
+   "newcomer_prs": 27,
+   "still_open": 12
+  },
+  "ai-dynamo/dynamo": {
+   "measured_at": "2026-12-22",
+   "median_days": 6.6,
+   "merge_rate": 0.684,
+   "merged": 13,
+   "newcomer_authors": 19,
+   "newcomer_prs": 19,
+   "still_open": 1
+  },
+  "ai-dynamo/nixl": {
+   "measured_at": "2026-12-22",
+   "median_days": 8.0,
+   "merge_rate": 0.388,
+   "merged": 19,
+   "newcomer_authors": 37,
+   "newcomer_prs": 49,
+   "still_open": 16
+  },
+  "apache/tvm": {
+   "measured_at": "2026-12-22",
+   "median_days": 6.2,
+   "merge_rate": 0.185,
+   "merged": 10,
+   "newcomer_authors": 36,
+   "newcomer_prs": 54,
+   "still_open": 38
+  },
+  "deepspeedai/DeepSpeed": {
+   "measured_at": "2026-12-22",
+   "median_days": 14.0,
+   "merge_rate": 0.458,
+   "merged": 27,
+   "newcomer_authors": 48,
+   "newcomer_prs": 59,
+   "still_open": 26
+  },
+  "ggml-org/llama.cpp": {
+   "measured_at": "2026-12-22",
+   "median_days": 4.4,
+   "merge_rate": 0.293,
+   "merged": 24,
+   "newcomer_authors": 78,
+   "newcomer_prs": 82,
+   "still_open": 28
+  },
+  "kvcache-ai/Mooncake": {
+   "measured_at": "2026-12-22",
+   "median_days": 3.5,
+   "merge_rate": 0.6,
+   "merged": 27,
+   "newcomer_authors": 43,
+   "newcomer_prs": 45,
+   "still_open": 17
+  },
+  "llvm/llvm-project": {
+   "measured_at": "2026-12-22",
+   "median_days": 13.0,
+   "merge_rate": 0.4,
+   "merged": 6,
+   "newcomer_authors": 14,
+   "newcomer_prs": 15,
+   "still_open": 5
+  },
+  "pytorch/pytorch": {
+   "measured_at": "2026-12-22",
+   "median_days": 4.3,
+   "merge_rate": 0.327,
+   "merged": 17,
+   "newcomer_authors": 44,
+   "newcomer_prs": 52,
+   "still_open": 25
+  },
+  "sgl-project/sglang": {
+   "measured_at": "2026-12-22",
+   "median_days": 9.0,
+   "merge_rate": 0.105,
+   "merged": 6,
+   "newcomer_authors": 46,
+   "newcomer_prs": 57,
+   "still_open": 14
+  },
+  "tile-ai/tilelang": {
+   "measured_at": "2026-12-22",
+   "median_days": 3.5,
+   "merge_rate": 0.385,
+   "merged": 25,
+   "newcomer_authors": 38,
+   "newcomer_prs": 65,
+   "still_open": 32
+  },
+  "triton-lang/triton": {
+   "measured_at": "2026-12-22",
+   "median_days": 4.3,
+   "merge_rate": 0.292,
+   "merged": 14,
+   "newcomer_authors": 39,
+   "newcomer_prs": 48,
+   "still_open": 16
+  },
+  "verl-project/verl": {
+   "measured_at": "2026-12-22",
+   "median_days": 2.7,
+   "merge_rate": 0.158,
+   "merged": 18,
+   "newcomer_authors": 80,
+   "newcomer_prs": 114,
+   "still_open": 54
+  },
+  "vllm-project/vllm": {
+   "measured_at": "2026-12-22",
+   "median_days": 10.7,
+   "merge_rate": 0.169,
+   "merged": 11,
+   "newcomer_authors": 61,
+   "newcomer_prs": 65,
+   "still_open": 40
+  }
+ },
+ "judged": {},
+ "last_run": "",
+ "reminded": {},
+ "sent": {}
+}

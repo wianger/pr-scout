@@ -1,0 +1,6 @@
+preview.html
+__pycache__/
+.env
+state/*.tmp
+.ruff_cache/
+profile.md
