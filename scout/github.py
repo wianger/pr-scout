@@ -38,9 +38,11 @@ def graphql(query: str, attempts: int = 4) -> dict:
     """返回 data。部分字段出错时也抛异常：宁可报错，也不拿残缺数据当结论。"""
     body = json.dumps({"query": query}).encode()
     last = ""
+    wait = 0.0
     for i in range(attempts):
         if i:
-            time.sleep(4 * 2 ** (i - 1))
+            time.sleep(wait)
+        wait = 4.0 * 2 ** i
         req = urllib.request.Request(API, body, {
             "Authorization": f"Bearer {token()}", "Content-Type": "application/json",
             "User-Agent": "pr-scout"})
@@ -48,7 +50,10 @@ def graphql(query: str, attempts: int = 4) -> dict:
             with urllib.request.urlopen(req, timeout=60) as r:
                 out = json.load(r)
         except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}: {e.read()[:200]!r}"
+            last = f"HTTP {e.code}: {e.read()[:500].decode(errors='replace')}"
+            if e.code in (403, 429):  # 短时间查询太多：按 GitHub 给的时间等，没给就等一分钟
+                after = e.headers.get("Retry-After") or ""
+                wait = min(120.0, float(after)) if after.isdigit() else 60.0
             if e.code in (400, 401, 404):
                 break
             continue

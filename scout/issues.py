@@ -13,9 +13,9 @@ SKIP_LABEL = re.compile(r"question|usage|rfc|roadmap|stale|wontfix|duplicate|inv
 SKIP_TITLE = re.compile(r"\[(rfc|usage|question|roadmap|installation|tracker|tracking|umbrella|new model)[^\]]*\]"
                         r"|\broadmap\b|\bDISABLED\b|^\s*(how (to|do|can)|why )|tracking issue", re.I)
 CLAIM = re.compile(
-    r"\b(i'?d (like|love|be (happy|glad)) to|i would (like|love|be (happy|glad)) to|i can|i'?ll|i will|let me"
+    r"\b(i'?d (like|love|be (happy|glad)) to|would (like|love|be (happy|glad)) to|i can|i'?ll|i will|let me"
     r"|(i'?m )?happy to|glad to|i want to|i plan to|can i|could i|may i|i'?m going to)\b"
-    r"[^.\n?!]{0,50}\b(work|take|fix|submit|open|send|pick|contribute|implement|look into|pr|pull request|patch)\b"
+    r"[^.\n?!]{0,50}\b(work|take|fix|submit|open|send|pick|contribute|implement|look (into|at)|pr|pull request|patch)\b"
     r"|^\s*[/#.]?(assign|take)\s*$|\bassign (this |it |me)|\b(i'?m|i am|already|currently) working on"
     r"|\b(opened|submitted|raised|created|sent) (a |the )?(pr|pull request|fix|patch|#\d+)"
     r"|\bcandidate (fix|patch)|\b(have|got) (a|the) ([\w-]+ )?(fix|patch|pr)\b|\b(fix|patch|pr) (is )?(ready|coming|incoming|on the way)\b"

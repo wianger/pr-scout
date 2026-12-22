@@ -92,7 +92,8 @@ class Issues(unittest.TestCase):
 
     def test_claims(self):
         for s in ("I'd like to work on this", "Can I take this?", "/assign", "I'm working on it",
-                  "I will submit a PR soon", "I opened a PR", "我来修这个"):
+                  "I will submit a PR soon", "I opened a PR", "I'm new to the project and would love to take a look at this issue.",
+                  "我来修这个"):
             self.assertEqual(self.reject(comments=[comment(s)]), "有人认领", s)
 
     def test_not_claims(self):
@@ -171,6 +172,10 @@ class Network(unittest.TestCase):
         with mock.patch.object(github, "API", self.url):
             Fake.replies = [(502, {}), (200, {"data": {"a": 1}})]
             self.assertEqual(github.graphql("{a}"), {"a": 1})
+            Fake.replies = [(403, {"message": "secondary rate limit"}), (200, {"data": {"a": 2}})]
+            github.time.sleep.reset_mock()
+            self.assertEqual(github.graphql("{a}"), {"a": 2})
+            github.time.sleep.assert_called_once_with(60.0)
             Fake.replies = [(200, {"data": {"a": None}, "errors": [{"type": "NOT_FOUND", "message": "gone"}]})]
             with self.assertRaises(github.GitHubError):
                 github.graphql("{a}")

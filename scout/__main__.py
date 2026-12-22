@@ -86,7 +86,7 @@ def find_issues(cfg: dict, state: dict, now: datetime, warnings: list[str]) -> l
               and health.verdict(state["health"][r["name"]], rules, r.get("core", False))[0]]
     cands = []
     for repo, found in zip(active, parallel(lambda r: issues.fetch(r["name"], r.get("labels")), active, warnings,
-                                            "抓 issue "), strict=True):
+                                            "抓 issue ", 2), strict=True):  # 查询较重，并发高了会被限流
         dropped = Counter()
         for i in found or []:
             why_not = "已推送过" if i["url"] in state["sent"] else issues.reject_reason(i, rules, now)
