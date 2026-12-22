@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -53,7 +54,7 @@ def parallel(fn, xs: list, warnings: list[str], what: str, workers: int = 5) -> 
     def one(x):
         try:
             return fn(x)
-        except (GitHubError, KeyError, TypeError, ValueError, OSError) as e:
+        except (GitHubError, KeyError, TypeError, ValueError, OSError, http.client.HTTPException) as e:
             name = x["name"] if "name" in x else x["url"]
             warnings.append(f"{name} {what}失败：{type(e).__name__} {str(e)[:120]}")
             return None

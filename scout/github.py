@@ -1,6 +1,7 @@
 """GitHub GraphQL 客户端：只读，只用标准库。"""
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import subprocess
@@ -57,8 +58,8 @@ def graphql(query: str, attempts: int = 4) -> dict:
             if e.code in (400, 401, 404):
                 break
             continue
-        except (OSError, ValueError) as e:
-            last = str(e)
+        except (OSError, ValueError, http.client.HTTPException) as e:  # 含读到一半断开
+            last = f"{type(e).__name__}: {e}"
             continue
         if not out.get("errors"):
             return out["data"]

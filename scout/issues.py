@@ -32,14 +32,14 @@ FIELDS = """number title url createdAt updatedAt body author { login __typename 
     ... on ConnectedEvent { subject { PR_FIELDS } } } }""".replace("PR_FIELDS", PR_FIELDS)
 
 
-def fetch(repo: str, only: list[str] | None = None, pages: int = 2) -> list[dict]:
+def fetch(repo: str, only: list[str] | None = None, pages: int = 4) -> list[dict]:
     """only：只要带其中任一标签的（GitHub 端过滤，名称要完全一致）。"""
     owner, name = repo.split("/")
     out, cursor = [], "null"
     by_label = f"labels: [{', '.join(map(quote, only))}], " if only else ""
     for _ in range(pages):
         data = graphql(f"""{{ repository(owner: {quote(owner)}, name: {quote(name)}) {{
-          issues(first: 50, after: {cursor}, {by_label}states: OPEN, orderBy: {{field: UPDATED_AT, direction: DESC}}) {{
+          issues(first: 25, after: {cursor}, {by_label}states: OPEN, orderBy: {{field: UPDATED_AT, direction: DESC}}) {{
             pageInfo {{ hasNextPage endCursor }} nodes {{ {FIELDS} }} }} }} }}""")["repository"]["issues"]
         out += data["nodes"]
         if not data["pageInfo"]["hasNextPage"]:

@@ -1,6 +1,7 @@
 """让 DeepSeek 读 issue 正文和评论，判断值不值得做。"""
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import time
@@ -51,7 +52,7 @@ def judge(issue: dict, repo_conf: dict, conf: dict, profile: str) -> dict:
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 402, 403, 404) or i == 2:
                 raise
-        except (OSError, ValueError, KeyError, TypeError):
+        except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
             if i == 2:
                 raise
         time.sleep(3 * 2 ** i)

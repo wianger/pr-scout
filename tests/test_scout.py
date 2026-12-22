@@ -142,6 +142,12 @@ class Fake(BaseHTTPRequestHandler):
     def do_POST(self):
         self.rfile.read(int(self.headers["Content-Length"]))
         code, body = Fake.replies.pop(0)
+        if code == "cut":  # 声称很长，只发一点就断开
+            self.send_response(200)
+            self.send_header("Content-Length", "9999")
+            self.end_headers()
+            self.wfile.write(b"{")
+            return
         self.send_response(code)
         self.end_headers()
         self.wfile.write(json.dumps(body).encode())
@@ -164,13 +170,13 @@ class Network(unittest.TestCase):
     def test_llm_retries_bad_json_and_clamps(self):
         def reply(s):
             return 200, {"choices": [{"message": {"content": s}}]}
-        Fake.replies = [reply("not json"), reply('{"score": 99, "resume": 8, "fit": 7, "feasible": -1, "why": "ok"}')]
+        Fake.replies = [reply("not json"), ("cut", None), reply('{"score": 99, "resume": 8, "fit": 7, "feasible": -1, "why": "ok"}')]
         out = llm.judge(issue(comments=[comment("hi")]), {"jobs": "j"}, {"url": self.url, "model": "m"}, "profile {x}")
         self.assertEqual((out["score"], out["feasible"], out["why"], out["risk"]), (10.0, 0.0, "ok", ""))
 
     def test_graphql_errors_are_not_swallowed(self):
         with mock.patch.object(github, "API", self.url):
-            Fake.replies = [(502, {}), (200, {"data": {"a": 1}})]
+            Fake.replies = [(502, {}), ("cut", None), (200, {"data": {"a": 1}})]
             self.assertEqual(github.graphql("{a}"), {"a": 1})
             Fake.replies = [(403, {"message": "secondary rate limit"}), (200, {"data": {"a": 2}})]
             github.time.sleep.reset_mock()
