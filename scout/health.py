@@ -80,6 +80,33 @@ def measure(repo: str, now: datetime | None = None) -> dict:
     return out
 
 
+def answered(pr: dict) -> bool:
+    """合并了、有别人 review 过，或有维护者评论过。"""
+    me = (pr["author"] or {}).get("login")
+
+    def human(x: dict) -> bool:
+        return bool(x["author"]) and not is_bot(x["author"]) and x["author"]["login"] != me
+    return landed(pr) or any(human(r) for r in pr["reviews"]["nodes"]) \
+        or any(human(c) and c["authorAssociation"] in INSIDERS for c in pr["comments"]["nodes"])
+
+
+def attention(repo: str, now: datetime) -> dict:
+    """最近的外部 PR 有多少得到过回应。合并率看的是 1–4 个月前，看不出现在有没有积压。"""
+    parts = []
+    for i, (a, b) in enumerate(((21, 15), (15, 9), (9, 4))):
+        q = quote(f"repo:{repo} is:pr draft:false created:{now - timedelta(days=a):%Y-%m-%d}..{now - timedelta(days=b + 1):%Y-%m-%d}")
+        parts.append(f"""s{i}: search(type: ISSUE, first: 25, query: {q}) {{ nodes {{ ... on PullRequest {{
+          number merged authorAssociation author {{ login __typename }} labels(first: 15) {{ nodes {{ name }} }}
+          reviews(first: 5) {{ nodes {{ author {{ login __typename }} }} }}
+          comments(first: 8) {{ nodes {{ authorAssociation author {{ login __typename }} }} }} }} }} }}""")
+    prs = {}
+    for part in parts:
+        for s in graphql("{" + part + "}").values():
+            prs.update({p["number"]: p for p in s["nodes"] if p})
+    outside = [p for p in prs.values() if p["author"] and not is_bot(p["author"]) and p["authorAssociation"] not in INSIDERS]
+    return {"recent": len(outside), "answered": sum(map(answered, outside))}
+
+
 def verdict(h: dict, rules: dict, core: bool = False) -> tuple[bool, str]:
     """core：招聘要求反复点名的仓库，合并难一些也值得，门槛较低。"""
     least = rules["min_merge_rate_core" if core else "min_merge_rate"]

@@ -9,11 +9,12 @@ from pathlib import Path
 from unittest import mock
 
 from scout import __main__ as app
-from scout import github, health, issues, llm, mail, mine, render
+from scout import github, health, issues, llm, mail, mine, render, review
 
 NOW = datetime(2026, 12, 22, tzinfo=UTC)
 RULES = {"starter_max_age_days": 180, "max_age_days": 30, "max_comments": 20, "claim_expires_days": 21,
-         "min_newcomer_prs": 8, "min_merge_rate": 0.25, "min_merge_rate_core": 0.12, "min_score": 7, "max_judged": 2, "max_median_days": 21, "max_per_repo": 2, "max_items": 5}
+         "min_newcomer_prs": 8, "min_merge_rate": 0.25, "min_merge_rate_core": 0.12, "min_score": 7, "min_first_score": 6, "max_judged": 2, "max_median_days": 21, "max_per_repo": 2, "max_items": 5,
+         "max_reviewed": 10, "min_answered": 0.3, "follow_up_days": 10}
 
 
 def ago(days):
@@ -29,7 +30,7 @@ def comment(body, who="bob", days=1, assoc="NONE"):
 
 
 def issue(title="Data race in pool", body="It crashes.", labels=(), comments=(), days=2, links=(), assigned=0):
-    return {"repo": "x/pool", "url": "https://github.com/x/pool/issues/1", "title": title, "body": body,
+    return {"repo": "x/pool", "number": 1, "state": "OPEN", "url": "https://github.com/x/pool/issues/1", "title": title, "body": body,
             "createdAt": ago(days), "author": user("alice"), "assignees": {"totalCount": assigned},
             "labels": {"nodes": [{"name": n} for n in labels]},
             "comments": {"totalCount": len(comments), "nodes": list(comments)},
@@ -93,7 +94,7 @@ class Issues(unittest.TestCase):
     def test_claims(self):
         for s in ("I'd like to work on this", "Can I take this?", "/assign", "I'm working on it",
                   "I will submit a PR soon", "I opened a PR", "I'm new to the project and would love to take a look at this issue.",
-                  "我来修这个"):
+                  "I have reproduced this and started working on the fix", "我来修这个"):
             self.assertEqual(self.reject(comments=[comment(s)]), "有人认领", s)
 
     def test_not_claims(self):
@@ -115,6 +116,80 @@ class Issues(unittest.TestCase):
         self.assertIsNone(self.reject(days=60, labels=["good first issue"]))
 
 
+class Fetch(unittest.TestCase):
+    def test_smaller_pages_after_server_errors(self):
+        page = {"repository": {"issues": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": [issue()]}}}
+        with mock.patch.object(issues, "graphql", side_effect=[github.GitHubError("HTTP 502"), page]) as g:
+            self.assertEqual(len(issues.fetch("x/pool")), 1)
+            self.assertIn("first: 12,", g.call_args[0][0])
+        with mock.patch.object(issues, "graphql", side_effect=github.GitHubError("down")) as g, self.assertRaises(github.GitHubError):
+            issues.fetch("x/pool")
+        self.assertEqual(g.call_count, 3)
+
+
+class Progress(unittest.TestCase):
+    def test_status_of_recommended_issues(self):
+        def now_is(**kw):
+            state = kw.pop("state", "OPEN")
+            return issues.progress({**issue(**kw), "state": state}, "me", RULES, NOW)
+        link = {"number": 7, "state": "OPEN", "author": user("other")}
+        self.assertEqual(now_is(days=100), (True, "还没人做"))  # 推荐过的不因为旧而算不能做
+        self.assertEqual(now_is(links=[{"source": link}]), (False, "已有 PR #7"))
+        self.assertEqual(now_is(links=[{"source": {**link, "author": user("me")}}]), (False, "你的 PR #7 进行中"))
+        self.assertEqual(now_is(state="CLOSED"), (False, "已关闭"))
+        self.assertEqual(now_is(comments=[comment("I'll fix this")]), (False, "有人认领"))
+
+
+def full_pr(number, state="OPEN"):
+    return {"number": number, "state": state, "title": "t", "createdAt": ago(1), "body": "b", "author": user("z"), "files": None,
+            "comments": {"nodes": [comment("not needed", "boss", 1, "MEMBER"), comment("noise", "x[bot]")]}, "reviews": {"nodes": []}}
+
+
+class Review(unittest.TestCase):
+    def test_mentions(self):
+        body = "See #2805 and x/pool#12, https://github.com/x/pool/pull/34; not other/repo#56 or #1.\n```\n#99 0xdead\n```"
+        i = issue(body=body, comments=[comment("dup of #77"), comment("#88", "ci[bot]")])
+        self.assertEqual(review.mentions({**i, "number": 12}), [2805, 34, 77])
+
+    def test_related_merges_mentions_and_search(self):
+        replies = [{"repository": {"m2805": full_pr(2805), "m44": {}, "m45": None}},
+                   {"k0": {"nodes": [full_pr(2805), full_pr(9, "MERGED"), {}]}}]
+        with mock.patch.object(review, "graphql", side_effect=replies) as g:
+            got = review.related(issue(body="#2805 #44 #45"), ['drain"Queue', "ab"])
+        self.assertEqual([(p["number"], p["state"]) for p in got], [(2805, "OPEN"), (9, "MERGED")])
+        self.assertEqual(got[0]["讨论"], ["[MEMBER] not needed"])
+        self.assertNotIn("k1:", g.call_args[0][0])
+
+    def test_siblings(self):
+        taken = {**issue(links=[{"source": {"number": 9, "state": "OPEN"}}]), "number": 2}
+        other = {**issue(), "number": 3, "author": user("carol")}
+        self.assertEqual(list(review.siblings(issue(), [issue(), taken, other]).values()), [1, 1])
+
+    def test_parse_and_veto(self):
+        ok = {**REVIEWED, "overlap": "partial", "overlap_prs": [5, 6]}
+        v = llm.parse_review(json.dumps(ok), {5})
+        self.assertEqual((v["overlap_prs"], llm.veto(v)), ([5], None))  # 材料里没有的编号去掉
+        for bad in ({"overlap": "full"}, {"taken": True}, {"can_verify": False}, {"scope": "design"}, {"scope": "hard"}, {"wanted": "no"}):
+            self.assertTrue(llm.veto({**v, **bad}), bad)
+        for bad in ({"overlap": "maybe"}, {"can_verify": "yes"}):
+            with self.assertRaises(ValueError):
+                llm.parse_review(json.dumps({**ok, **bad}), set())
+
+    def test_long_body_keeps_its_end(self):
+        text = llm.describe(issue(body="a" * 9000 + "I will not submit a fix"), {"jobs": "j"}, 3000, 100, 5)
+        self.assertIn("I will not submit a fix", text)
+        self.assertLess(len(text), 3300)
+
+    def test_answered(self):
+        def p(**kw):
+            return {**pr("OPEN"), "reviews": {"nodes": []}, "comments": {"nodes": []}, **kw}
+        self.assertFalse(health.answered(p()))
+        self.assertFalse(health.answered(p(comments={"nodes": [comment("+1"), comment("x", "ci[bot]", 1, "MEMBER"), comment("ping", "new")]})))
+        self.assertTrue(health.answered(p(comments={"nodes": [comment("hi", "boss", 1, "MEMBER")]})))
+        self.assertTrue(health.answered(p(reviews={"nodes": [comment("hi", "boss")]})))
+        self.assertTrue(health.answered(p(merged=True)))
+
+
 class Mine(unittest.TestCase):
     def act(self, **kw):
         base = {"state": "OPEN", "mergeable": "MERGEABLE", "createdAt": ago(3), "comments": {"nodes": []},
@@ -133,14 +208,15 @@ class Mine(unittest.TestCase):
 
 
 JUDGED = {"score": 8, "resume": 8, "fit": 8, "feasible": 8, "why": "w", "resume_line": "l", "first_step": "f",
-          "effort": "e", "risk": "r"}
+          "effort": "e", "risk": "r", "keywords": []}
+REVIEWED = {**JUDGED, "overlap": "none", "overlap_prs": [], "taken": False, "can_verify": True, "scope": "clear", "wanted": "yes"}
 
 
 class Fake(BaseHTTPRequestHandler):
-    replies = []
+    replies, seen = [], []
 
     def do_POST(self):
-        self.rfile.read(int(self.headers["Content-Length"]))
+        Fake.seen.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
         code, body = Fake.replies.pop(0)
         if code == "cut":  # 声称很长，只发一点就断开
             self.send_response(200)
@@ -174,6 +250,16 @@ class Network(unittest.TestCase):
         out = llm.judge(issue(comments=[comment("hi")]), {"jobs": "j"}, {"url": self.url, "model": "m"}, "profile {x}")
         self.assertEqual((out["score"], out["feasible"], out["why"], out["risk"]), (10.0, 0.0, "ok", ""))
 
+    def test_review_gives_up_on_slow_or_cut_answers_and_eases_off(self):
+        def reply(why):
+            return 200, {"choices": [{"finish_reason": why, "message": {"content": json.dumps(REVIEWED)}}]}
+        Fake.replies, Fake.seen = [reply("length"), reply("stop")], []
+        out = llm.review(issue(), {"jobs": "j"}, {"url": self.url, "model": "m"}, "p", {"相关 PR": []})
+        self.assertEqual((out["score"], [x["reasoning_effort"] for x in Fake.seen]), (8, ["high", "low"]))
+        endless = mock.Mock(read1=mock.Mock(return_value=b"\n"))
+        with self.assertRaises(TimeoutError):
+            llm.read_all(endless, 0.01)
+
     def test_graphql_errors_are_not_swallowed(self):
         with mock.patch.object(github, "API", self.url):
             Fake.replies = [(502, {}), ("cut", None), (200, {"data": {"a": 1}})]
@@ -185,6 +271,12 @@ class Network(unittest.TestCase):
             Fake.replies = [(200, {"data": {"a": None}, "errors": [{"type": "NOT_FOUND", "message": "gone"}]})]
             with self.assertRaises(github.GitHubError):
                 github.graphql("{a}")
+            missing = {"type": "NOT_FOUND", "message": "gone"}
+            Fake.replies = [(200, {"data": {"a": None}, "errors": [missing]})]
+            self.assertEqual(github.graphql("{a}", allow_missing=True), {"a": None})
+            Fake.replies = [(200, {"data": {"a": None}, "errors": [missing, {"type": "OTHER", "message": "boom"}]})]
+            with self.assertRaises(github.GitHubError):
+                github.graphql("{a}", allow_missing=True)
 
 
 class App(unittest.TestCase):
@@ -192,28 +284,57 @@ class App(unittest.TestCase):
         c = [{"repo": r, "score": s, "resume": s, "feasible": s} for r, s in (("a", 9), ("a", 8), ("a", 7.5), ("b", 7), ("b", 3))]
         self.assertEqual([x["score"] for x in app.pick(c, RULES)], [9, 8, 7])
 
-    def run_find(self, found, state, judge):
+    def test_slow_repos_rank_last_and_get_one(self):
+        slow, fine = {"recent": 60, "answered": 15}, {"recent": 60, "answered": 30}
+        c = [{"repo": r, "score": s, "resume": s, "feasible": s, "attention": a}
+             for r, s, a in (("a", 9, slow), ("a", 9, slow), ("b", 7, fine), ("c", 8, None))]
+        self.assertEqual([x["repo"] for x in app.pick(c, RULES)], ["c", "b", "a"])
+
+    def run_find(self, found, state, judge, second=None):
         cfg = {"rules": RULES, "llm": {}, "repos": [{"name": "x/pool", "jobs": "j"}]}
         with mock.patch.object(app.issues, "fetch", return_value=found), mock.patch.object(app.llm, "judge", judge), \
+                mock.patch.object(app.llm, "review", second or mock.Mock(return_value=REVIEWED)), \
+                mock.patch.object(app.review, "related", return_value=[]), \
+                mock.patch.object(app.health, "attention", return_value={"recent": 20, "answered": 10}), \
                 mock.patch.dict(os.environ, PROFILE="p"):
             warnings = []
             return app.find_issues(cfg, state, NOW, warnings), warnings
 
-    def test_judged_once_and_failures_never_fall_back(self):
+    def state(self):
         good = {"newcomer_prs": 20, "merge_rate": 0.4, "median_days": 4, "merged": 8}
-        state = {"health": {"x/pool": good}, "sent": {}, "judged": {}}
-        found = [{**issue(days=d), "url": f"u{d}"} for d in (1, 2, 3)]
-        judge = mock.Mock(return_value=JUDGED)
-        items, warnings = self.run_find(found, state, judge)
-        self.assertEqual((len(items), judge.call_count, len(warnings)), (2, 2, 1))  # max_judged=2，会说明没评完
-        self.run_find(found, state, judge)
-        self.assertEqual(judge.call_count, 3)  # 只补评剩下的一个
-        low = {**JUDGED, "score": 3}
-        items, _ = self.run_find([{**issue(), "url": "low"}], state, mock.Mock(return_value=low))
-        self.assertEqual(items, [])
-        self.assertEqual(app.slim(state["judged"]), {"low": {"score": 3, "comments": 0, "on": "2026-12-22"}})
+        return {"health": {"x/pool": good}, "sent": {}, "judged": {}}
+
+    def test_first_round(self):
+        state, found = self.state(), [{**issue(days=d), "url": f"u{d}"} for d in (1, 2, 3)]
+        items, warnings = self.run_find(found, state, mock.Mock(return_value=JUDGED))
+        self.assertEqual((len(items), len(warnings)), (2, 1))  # max_judged=2，会说明没评完
+        self.assertEqual(state["judged"], {})  # 过线的不落盘
+        low = mock.Mock(return_value={**JUDGED, "score": 3})
+        for _ in range(2):
+            self.assertEqual(self.run_find([{**issue(), "url": "low"}], state, low)[0], [])
+        self.assertEqual(low.call_count, 1)  # 没有新评论就不重评
+        self.assertEqual(state["judged"], {"low": {"score": 3, "comments": 0, "on": "2026-12-22"}})
         with self.assertRaises(RuntimeError):
             self.run_find([{**issue(), "url": "new"}], state, mock.Mock(side_effect=OSError("down")))
+
+    def test_review_decides(self):
+        first = mock.Mock(return_value={**JUDGED, "score": 6})  # 初评差一点的也给复核机会
+        for second in ({**REVIEWED, "can_verify": False}, {**REVIEWED, "score": 5}):
+            state = self.state()
+            items, _ = self.run_find([issue()], state, first, mock.Mock(return_value=second))
+            self.assertEqual(items, [])
+            self.assertLess(state["judged"][issue()["url"]]["score"], RULES["min_score"])
+        state, found = self.state(), [{**issue(), "url": f"u{n}"} for n in (1, 2)]
+        items, warnings = self.run_find(found, state, first, mock.Mock(side_effect=[OSError("down"), REVIEWED]))
+        self.assertEqual((len(items), len(warnings), state["judged"]), (1, 1, {}))  # 没复核成的不推，明天重来
+
+    def test_follow_up(self):
+        state = {"sent": {"a": "2026-12-20", "b": "2026-12-21", "c": "2026-12-19", "old": "2026-11-01"}, "judged": {"b": {"score": 4}}}
+        found = {"a": issue(), "b": issue(), "c": issue(assigned=1)}
+        with mock.patch.object(app.issues, "fetch_many", return_value=found) as get:
+            got = app.follow_up({"rules": RULES, "github_user": "me"}, state, NOW, [])
+        self.assertEqual(get.call_args[0][0], ["b", "a", "c"])
+        self.assertEqual([(x["url"], x["status"]) for x in got], [("a", "还没人做"), ("b", "复核后不建议"), ("c", "已指派")])
 
     def test_only_if_missed(self):
         today = (datetime.now(UTC) + timedelta(hours=8)).date().isoformat()
@@ -234,13 +355,14 @@ class App(unittest.TestCase):
     def test_mail_escapes_and_sends(self):
         h = {"merge_rate": 0.5, "merged": 5, "newcomer_prs": 10, "median_days": 2}
         item = {"repo": "x/y", "url": "https://e/1", "title": "<script>x</script>", "health": h, "jobs": "j", "policy": None, "tried": "#9",
-                **JUDGED}
+                "attention": {"recent": 60, "answered": 15}, **REVIEWED, "overlap_prs": [2805]}
         todo = {"repo": "x/z", "number": 1, "title": "t<b>", "url": "u", "kind": "conflict", "todo": "rebase"}
         repo = {"name": "x/r", "health": h, "ok": False, "why": "低", "jobs": "j"}
-        html, text = render.render([item], [todo], [repo], ["w<i>"], date(2026, 12, 22))
-        for bad in ("<script>", "t<b>", "w<i>"):
+        html, text = render.render([item], [todo], [repo], ["w<i>"], date(2026, 12, 22),
+                                   [{"url": "https://e/2", "repo": "x/q", "number": 2, "title": "b<u>", "free": False, "status": "已有 PR #4"}])
+        for bad in ("<script>", "t<b>", "w<i>", "b<u>"):
             self.assertNotIn(bad, html)
-        for part in ("x/z", "x/r", "https://e/1", "#9", "rebase"):
+        for part in ("x/z", "x/r", "https://e/1", "#9", "rebase", "#2805", "15/60", "https://e/2", "已有 PR #4"):
             self.assertIn(part, html)
             self.assertIn(part, text)
         self.assertIn("没有新的 issue", render.render([], [todo], None, [], date(2026, 12, 22))[0])
@@ -253,6 +375,7 @@ class App(unittest.TestCase):
         with mock.patch("sys.argv", ["scout"]), mock.patch.dict(os.environ, DEEPSEEK_API_KEY="k"), \
                 mock.patch.object(app, "refresh_health", return_value=False), \
                 mock.patch.object(app, "find_issues", return_value=[]), \
+                mock.patch.object(app, "follow_up", return_value=[]), \
                 mock.patch.object(app, "find_mine", return_value=[{"repo": "x/y", "number": 1, "title": "t", "url": "u", "kind": "ping", "todo": "d"}]), \
                 mock.patch.object(app.mail, "send", side_effect=RuntimeError("smtp")), \
                 mock.patch.object(app, "save_state") as save:

@@ -35,8 +35,11 @@ def token() -> str:
         return _load_token()
 
 
-def graphql(query: str, attempts: int = 4) -> dict:
-    """返回 data。部分字段出错时也抛异常：宁可报错，也不拿残缺数据当结论。"""
+def graphql(query: str, attempts: int = 4, allow_missing: bool = False) -> dict:
+    """返回 data。部分字段出错时也抛异常：宁可报错，也不拿残缺数据当结论。
+
+    allow_missing：查的编号可能不存在，这时对应字段为 null，不算错。
+    """
     body = json.dumps({"query": query}).encode()
     last = ""
     wait = 0.0
@@ -61,7 +64,8 @@ def graphql(query: str, attempts: int = 4) -> dict:
         except (OSError, ValueError, http.client.HTTPException) as e:  # 含读到一半断开
             last = f"{type(e).__name__}: {e}"
             continue
-        if not out.get("errors"):
+        missing = [x.get("type") == "NOT_FOUND" for x in out.get("errors") or []]
+        if all(missing) and (allow_missing or not missing):
             return out["data"]
         last = "; ".join(x.get("message", "?") for x in out["errors"][:3])
         if any(x.get("type") == "NOT_FOUND" for x in out["errors"]):

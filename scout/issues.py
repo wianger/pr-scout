@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from datetime import datetime, timedelta
 
-from .github import graphql, is_bot, quote
+from .github import GitHubError, graphql, is_bot, quote
 from .health import parse_time
 
 STARTER = re.compile(r"good.?first|help.?wanted|contributions?.welcome|beginner|newcomer", re.I)
@@ -16,7 +16,7 @@ CLAIM = re.compile(
     r"\b(i'?d (like|love|be (happy|glad)) to|would (like|love|be (happy|glad)) to|i can|i'?ll|i will|let me"
     r"|(i'?m )?happy to|glad to|i want to|i plan to|can i|could i|may i|i'?m going to)\b"
     r"[^.\n?!]{0,50}\b(work|take|fix|submit|open|send|pick|contribute|implement|look (into|at)|pr|pull request|patch)\b"
-    r"|^\s*[/#.]?(assign|take)\s*$|\bassign (this |it |me)|\b(i'?m|i am|already|currently) working on"
+    r"|^\s*[/#.]?(assign|take)\s*$|\bassign (this |it |me)|\b(i'?m|i am|already|currently|started|start|begun|been) working on"
     r"|\b(opened|submitted|raised|created|sent) (a |the )?(pr|pull request|fix|patch|#\d+)"
     r"|\bcandidate (fix|patch)|\b(have|got) (a|the) ([\w-]+ )?(fix|patch|pr)\b|\b(fix|patch|pr) (is )?(ready|coming|incoming|on the way)\b"
     r"|我来|认领|我可以(修|提|做)|我想(修|做|提)|正在修", re.I | re.M)
@@ -32,15 +32,21 @@ FIELDS = """number title url createdAt updatedAt body author { login __typename 
     ... on ConnectedEvent { subject { PR_FIELDS } } } }""".replace("PR_FIELDS", PR_FIELDS)
 
 
-def fetch(repo: str, only: list[str] | None = None, pages: int = 4) -> list[dict]:
+def fetch(repo: str, only: list[str] | None = None, total: int = 100) -> list[dict]:
     """only：只要带其中任一标签的（GitHub 端过滤，名称要完全一致）。"""
     owner, name = repo.split("/")
-    out, cursor = [], "null"
+    out, cursor, size = [], "null", 25
     by_label = f"labels: [{', '.join(map(quote, only))}], " if only else ""
-    for _ in range(pages):
-        data = graphql(f"""{{ repository(owner: {quote(owner)}, name: {quote(name)}) {{
-          issues(first: 25, after: {cursor}, {by_label}states: OPEN, orderBy: {{field: UPDATED_AT, direction: DESC}}) {{
-            pageInfo {{ hasNextPage endCursor }} nodes {{ {FIELDS} }} }} }} }}""")["repository"]["issues"]
+    while len(out) < total:
+        try:
+            data = graphql(f"""{{ repository(owner: {quote(owner)}, name: {quote(name)}) {{
+              issues(first: {size}, after: {cursor}, {by_label}states: OPEN, orderBy: {{field: UPDATED_AT, direction: DESC}}) {{
+                pageInfo {{ hasNextPage endCursor }} nodes {{ {FIELDS} }} }} }} }}""", attempts=2 if size > 6 else 4)["repository"]["issues"]
+        except GitHubError:
+            if size <= 6:
+                raise
+            size //= 2  # 多半是查询太重被服务器掐断（502），少查一点再试
+            continue
         out += data["nodes"]
         if not data["pageInfo"]["hasNextPage"]:
             break
@@ -110,3 +116,31 @@ def reject_reason(issue: dict, rules: dict, now: datetime) -> str | None:
                 and CLAIM.search(prose(c["body"])):
             return "有人认领"
     return None
+
+
+def fetch_many(urls: list[str]) -> dict[str, dict]:
+    """按链接取 issue；被删掉或转走的不返回。"""
+    out = {}
+    for start in range(0, len(urls), 15):
+        parts = []
+        for j, u in enumerate(urls[start:start + 15]):
+            owner, name, _, number = u.removeprefix("https://github.com/").split("/")
+            parts.append(f"i{j}: repository(owner: {quote(owner)}, name: {quote(name)}) {{ issue(number: {int(number)}) {{ state {FIELDS} }} }}")
+        data = graphql("{" + " ".join(parts) + "}", allow_missing=True)
+        for j, u in enumerate(urls[start:start + 15]):
+            if found := (data[f"i{j}"] or {}).get("issue"):
+                out[u] = {**found, "repo": "/".join(u.split("/")[3:5])}
+    return out
+
+
+def progress(issue: dict, me: str, rules: dict, now: datetime) -> tuple[bool, str]:
+    """推荐过的 issue 现在怎样：（还能不能做，说明）。"""
+    for n in issue["timelineItems"]["nodes"]:
+        pr = n.get("source") or n.get("subject") or {}
+        if pr.get("state") in ("OPEN", "MERGED") and (pr["author"] or {}).get("login") == me:
+            return False, f"你的 PR #{pr['number']} " + ("已合并" if pr["state"] == "MERGED" else "进行中")
+    if issue["state"] == "CLOSED":
+        return False, "已关闭"
+    # 时间和讨论长度只用来挑新 issue，不影响已经推荐过的
+    why_not = reject_reason(issue, {**rules, "max_age_days": 3650, "starter_max_age_days": 3650, "max_comments": 10 ** 6}, now)
+    return (False, why_not) if why_not else (True, "还没人做")

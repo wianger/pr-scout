@@ -15,8 +15,12 @@ claim_expires_days = 21      # 认领后这么久没出 PR，就当作放弃
 # 邮件
 max_items = 5
 max_per_repo = 2
-min_score = 7.0              # DeepSeek 综合分
+min_score = 7.0              # 复核后的综合分
+min_first_score = 6.0        # 初评达到这个分就进复核；同一个 issue 初评会上下浮动 1 分，所以放宽一点
 max_judged = 300             # 每次最多让模型读多少个
+max_reviewed = 60            # 初评过线后，每次最多复核多少个
+min_answered = 0.3           # 近三周外部 PR 有人回应的比例低于这个，就排到后面，每天最多推 1 个
+follow_up_days = 10          # 邮件里跟踪最近多少天推荐过的 issue
 
 [mine]
 idle_days = 7                # 自己的外部 PR 多久没动静就提醒
@@ -32,6 +36,7 @@ host = "smtp.qq.com"
 port = 465
 
 # jobs：岗位统计见 docs/jobs.md（2026-12-22）。policy：该仓库对 AI 辅助的要求，提 PR 前以原文为准
+# note：告诉模型的仓库约定
 # 看过但没加：NCCL（新人合并率 1%）、3FS（7%）、CUTLASS（9%）、slime（9%）、mem0（2%）；
 # llm-compressor、ktransformers 没有岗位提到；faiss、liburing、IREE 很少
 
@@ -51,6 +56,7 @@ name = "pytorch/pytorch"
 core = true
 jobs = "国内 386 个岗位（74 家公司）提到，海外 81 个；DeepSeek 点名“在 PyTorch 等大型开源软件中有深度贡献”"
 labels = ["actionable", "good first issue"]   # 它只收有 actionable 标签的 issue 的 PR
+note = "actionable 标签只有维护者能加，表示同意接受 PR；维护者的评论常显示为 CONTRIBUTOR"
 policy = "有单独的 AI_POLICY.md，AI 生成的内容必须标明"
 
 [[repos]]

@@ -33,6 +33,15 @@ def pct(health: dict) -> str:
     return f"新人合并率 {health['merge_rate']:.0%}（{health['merged']}/{health['newcomer_prs']}）{days}"
 
 
+def recent(i: dict) -> str:
+    a = i.get("attention")
+    return f"近三周外部 PR {a['answered']}/{a['recent']} 有人回应" if a and a["recent"] else ""
+
+
+def nearby(i: dict) -> str:
+    return "、".join(f"#{n}" for n in i["overlap_prs"])
+
+
 def div(content: str, style: str, cls: str = "") -> str:
     return f'<div class="{cls}" style="{style}">{content}</div>'
 
@@ -82,6 +91,10 @@ def issue_card(n: int, i: dict) -> str:
         out.append(div(f"⚠️ 之前的 PR {h(i['tried'])} 没合并就关了，动手前先看原因",
                        f"margin:12px 0 0;padding:9px 12px;border-radius:8px;background:{WARN_SOFT};color:{WARN_INK};font-size:13px",
                        "warn warn-ink"))
+    if i["overlap_prs"]:
+        out.append(div(f"相关 PR {h(nearby(i))} 改的是相近的代码，动手前先看",
+                       f"margin:12px 0 0;padding:9px 12px;border-radius:8px;background:{WARN_SOFT};color:{WARN_INK};font-size:13px",
+                       "warn warn-ink"))
     out.append(div(h(i["why"]), f"margin:12px 0 0;font-size:15px;line-height:1.7;color:{BODY}", "body"))
     steps = [("第一步", i["first_step"]), ("风险", i["risk"])]
     out += [div(label(k) + div(h(v), f"font-size:14px;line-height:1.65;color:{BODY}", "body"), "margin:14px 0 0")
@@ -94,7 +107,7 @@ def issue_card(n: int, i: dict) -> str:
                        + div(h(i["resume_line"]), f"font-size:14px;line-height:1.65;color:{INK}", "ink"),
                        f"margin:16px 0 0;padding:12px 14px;border-radius:10px;background:{ACCENT_SOFT}", "tint"))
     out.append(bars(i))
-    foot = [pct(i["health"]), i["jobs"]] + ([f"AI 政策：{i['policy']}"] if i["policy"] else [])
+    foot = [x for x in (pct(i["health"]), recent(i), i["jobs"]) if x] + ([f"AI 政策：{i['policy']}"] if i["policy"] else [])
     out.append(div("<br>".join(map(h, foot)),
                    f"margin:14px 0 0;padding:12px 0 0;border-top:1px solid {LINE};font-size:12px;line-height:1.8;color:{MUTED}",
                    "muted line"))
@@ -129,6 +142,20 @@ def mine_cards(mine: list[dict]) -> str:
     return out
 
 
+def before_card(before: list[dict]) -> str:
+    rows = ""
+    for n, b in enumerate(before, 1):
+        edge = "" if n == len(before) else f"border-bottom:1px solid {LINE};"
+        color, cls = (INK, "ink") if b["free"] else (MUTED, "muted")
+        state, state_cls = (ACCENT_INK, "tint-ink") if b["free"] else (MUTED, "muted")
+        rows += (f'<tr><td class="line" style="padding:9px 0;{edge}"><a class="{cls}" href="{h(b["url"])}" style="color:{color};font-size:13px;'
+                 f'line-height:1.5;word-break:break-word">{code(b["title"])}</a>'
+                 f'{div(h(b["repo"]) + f" #{b["number"]}", f"font-size:12px;color:{MUTED};margin:2px 0 0", "muted")}</td>'
+                 f'<td class="line {state_cls}" align="right" valign="top" width="96" style="padding:9px 0 9px 10px;{edge}font-size:12px;'
+                 f'font-weight:600;line-height:1.6;color:{state}">{h(b["status"])}</td></tr>')
+    return card(table(rows, "margin:-8px 0"))
+
+
 def health_card(repos: list[dict]) -> str:
     rows = ""
     for n, r in enumerate(repos, 1):
@@ -146,7 +173,8 @@ def health_card(repos: list[dict]) -> str:
     return card(table(f"<tr>{top}</tr>{rows}"))
 
 
-def render_html(items: list[dict], mine: list[dict], repos: list[dict] | None, warnings: list[str], today: date) -> str:
+def render_html(items: list[dict], mine: list[dict], repos: list[dict] | None, warnings: list[str], today: date,
+                before: list[dict] = ()) -> str:
     title = f"今天 {len(items)} 个 issue 值得做" if items else "今天没有新的 issue"
     body = [table(f'<tr><td class="ink" style="font-size:14px;font-weight:700;color:{INK}">'
                   f'<span class="bar" style="display:inline-block;width:8px;height:8px;border-radius:2px;background:{ACCENT};margin-right:8px"></span>PR Scout</td>'
@@ -161,6 +189,8 @@ def render_html(items: list[dict], mine: list[dict], repos: list[dict] | None, w
         body += [issue_card(n, i) for n, i in enumerate(items, 1)]
         body.append(div("动手前先在 issue 下留言说明思路，等维护者回应再写大改动。",
                         f"font-size:13px;line-height:1.7;color:{MUTED};margin:4px 2px 0", "muted"))
+    if before:
+        body += [section("之前推荐的现状", f"{sum(b['free'] for b in before)} 个还没人做"), before_card(before)]
     if repos:
         body += [section("仓库健康度", "每周重测"), health_card(repos)]
     if warnings:
@@ -175,7 +205,8 @@ def render_html(items: list[dict], mine: list[dict], repos: list[dict] | None, w
             + "</body></html>")
 
 
-def render_text(items: list[dict], mine: list[dict], repos: list[dict] | None, warnings: list[str]) -> str:
+def render_text(items: list[dict], mine: list[dict], repos: list[dict] | None, warnings: list[str],
+                before: list[dict] = ()) -> str:
     out = []
     if mine:
         out.append("## 你的 PR 需要处理")
@@ -184,10 +215,13 @@ def render_text(items: list[dict], mine: list[dict], repos: list[dict] | None, w
         out.append("\n## 今天值得做的 issue")
     for i in items:
         rows = [("为什么", i["why"]), ("第一步", i["first_step"]), ("工作量", i["effort"]), ("风险", i["risk"]),
-                ("之前没合并的 PR", i["tried"]), ("简历可写", i["resume_line"]), ("招聘", i["jobs"]), ("AI 政策", i["policy"]),
+                ("之前没合并的 PR", i["tried"]), ("相近的 PR", nearby(i)), ("近期审核", recent(i)), ("简历可写", i["resume_line"]), ("招聘", i["jobs"]), ("AI 政策", i["policy"]),
                 ("分项", f"简历 {i['resume']:g} · 契合 {i['fit']:g} · 把握 {i['feasible']:g}")]
         out.append(f"- [{i['score']:g}] {i['repo']} {i['title']}\n  {i['url']}\n  {pct(i['health'])}\n"
                    + "\n".join(f"  {k}：{v}" for k, v in rows if v))
+    if before:
+        out.append("\n## 之前推荐的现状")
+        out += [f"- {b['status']}：{b['repo']} #{b['number']} {b['title']}\n  {b['url']}" for b in before]
     if repos:
         out.append("\n## 仓库健康度（每周）")
         out += [f"- {r['name']}：{pct(r['health'])} · {'监控中' if r['ok'] else '暂停：' + r['why']}" for r in repos]
@@ -196,6 +230,7 @@ def render_text(items: list[dict], mine: list[dict], repos: list[dict] | None, w
     return "\n".join(out).strip() + "\n"
 
 
-def render(items: list[dict], mine: list[dict], repos: list[dict] | None, warnings: list[str], today: date) -> tuple[str, str]:
-    """返回（HTML，纯文本）。repos 只在每周重测后给出。"""
-    return render_html(items, mine, repos, warnings, today), render_text(items, mine, repos, warnings)
+def render(items: list[dict], mine: list[dict], repos: list[dict] | None, warnings: list[str], today: date,
+           before: list[dict] = ()) -> tuple[str, str]:
+    """返回（HTML，纯文本）。repos 只在每周重测后给出；before 是之前推荐的 issue 的现状。"""
+    return render_html(items, mine, repos, warnings, today, before), render_text(items, mine, repos, warnings, before)

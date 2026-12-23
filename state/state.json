@@ -151,20 +151,10 @@
    "on": "2026-12-22",
    "score": 4.0
   },
-  "https://github.com/LMCache/LMCache/issues/7623": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
   "https://github.com/LMCache/LMCache/issues/7631": {
    "comments": 2,
    "on": "2026-12-22",
    "score": 3.0
-  },
-  "https://github.com/LMCache/LMCache/issues/7707": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/NVIDIA/Megatron-LM/issues/10208": {
    "comments": 1,
@@ -211,25 +201,25 @@
    "on": "2026-12-22",
    "score": 4.0
   },
-  "https://github.com/ai-dynamo/dynamo/issues/21377": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
   "https://github.com/ai-dynamo/dynamo/issues/21381": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/ai-dynamo/dynamo/issues/21427": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/ai-dynamo/nixl/issues/2903": {
    "comments": 0,
    "on": "2026-12-22",
    "score": 4.0
   },
-  "https://github.com/ai-dynamo/nixl/issues/2955": {
+  "https://github.com/ai-dynamo/nixl/issues/2918": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4
   },
   "https://github.com/ai-dynamo/nixl/issues/2978": {
    "comments": 0,
@@ -238,13 +228,13 @@
   },
   "https://github.com/ai-dynamo/nixl/issues/2999": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/ai-dynamo/nixl/issues/3000": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/deepspeedai/DeepSpeed/issues/9259": {
    "comments": 1,
@@ -261,6 +251,11 @@
    "on": "2026-12-22",
    "score": 5.0
   },
+  "https://github.com/deepspeedai/DeepSpeed/issues/9392": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
   "https://github.com/ggml-org/llama.cpp/issues/33099": {
    "comments": 9,
    "on": "2026-12-22",
@@ -273,8 +268,13 @@
   },
   "https://github.com/ggml-org/llama.cpp/issues/33503": {
    "comments": 2,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 3.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/33637": {
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/34187": {
    "comments": 9,
@@ -282,8 +282,13 @@
    "score": 5.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/34272": {
-   "comments": 5,
-   "on": "2026-12-22",
+   "comments": 6,
+   "on": "2026-12-23",
+   "score": 4.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/34299": {
+   "comments": 1,
+   "on": "2026-12-23",
    "score": 4.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/34745": {
@@ -332,9 +337,9 @@
    "score": 4.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35349": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 4.0
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 3.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35350": {
    "comments": 0,
@@ -357,29 +362,9 @@
    "score": 5.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35402": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 4.0
-  },
-  "https://github.com/ggml-org/llama.cpp/issues/35409": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/ggml-org/llama.cpp/issues/35412": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/ggml-org/llama.cpp/issues/35414": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/ggml-org/llama.cpp/issues/35415": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35416": {
    "comments": 0,
@@ -396,11 +381,6 @@
    "on": "2026-12-22",
    "score": 5.0
   },
-  "https://github.com/ggml-org/llama.cpp/issues/35420": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
   "https://github.com/ggml-org/llama.cpp/issues/35422": {
    "comments": 0,
    "on": "2026-12-22",
@@ -416,20 +396,15 @@
    "on": "2026-12-22",
    "score": 3.0
   },
-  "https://github.com/ggml-org/llama.cpp/issues/35456": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
   "https://github.com/ggml-org/llama.cpp/issues/35459": {
    "comments": 0,
    "on": "2026-12-22",
    "score": 5.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35474": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "comments": 2,
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35479": {
    "comments": 0,
@@ -477,19 +452,74 @@
    "score": 5.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35582": {
-   "comments": 0,
-   "on": "2026-12-22",
+   "comments": 1,
+   "on": "2026-12-23",
    "score": 4.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/35599": {
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 4.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/35605": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 3.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/35653": {
+   "comments": 2,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/35660": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/35661": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/35662": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/35685": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 4.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/35695": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/35712": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/35715": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/kvcache-ai/Mooncake/issues/6257": {
    "comments": 11,
    "on": "2026-12-22",
    "score": 3.0
   },
+  "https://github.com/kvcache-ai/Mooncake/issues/6839": {
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 4.0
+  },
   "https://github.com/llvm/llvm-project/issues/251082": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/llvm/llvm-project/issues/252196": {
    "comments": 4,
@@ -498,28 +528,28 @@
   },
   "https://github.com/llvm/llvm-project/issues/253214": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/llvm/llvm-project/issues/253510": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 3.0
   },
   "https://github.com/llvm/llvm-project/issues/253526": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/llvm/llvm-project/issues/254035": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/llvm/llvm-project/issues/254396": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/llvm/llvm-project/issues/254582": {
    "comments": 1,
@@ -528,28 +558,18 @@
   },
   "https://github.com/llvm/llvm-project/issues/254704": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/llvm/llvm-project/issues/254740": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/llvm/llvm-project/issues/254774": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/llvm/llvm-project/issues/254887": {
    "comments": 3,
    "on": "2026-12-22",
    "score": 4.0
-  },
-  "https://github.com/llvm/llvm-project/issues/254939": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/llvm/llvm-project/issues/255134": {
    "comments": 1,
@@ -558,13 +578,18 @@
   },
   "https://github.com/llvm/llvm-project/issues/255242": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4.0
   },
-  "https://github.com/llvm/llvm-project/issues/255303": {
+  "https://github.com/llvm/llvm-project/issues/255685": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/llvm/llvm-project/issues/255692": {
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/pytorch/pytorch/issues/207105": {
    "comments": 0,
@@ -575,21 +600,6 @@
    "comments": 1,
    "on": "2026-12-22",
    "score": 1.0
-  },
-  "https://github.com/pytorch/pytorch/issues/208350": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/pytorch/pytorch/issues/208393": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/pytorch/pytorch/issues/208397": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/pytorch/pytorch/issues/208790": {
    "comments": 2,
@@ -621,30 +631,20 @@
    "on": "2026-12-22",
    "score": 5.0
   },
-  "https://github.com/pytorch/pytorch/issues/210523": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/pytorch/pytorch/issues/210535": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
   "https://github.com/pytorch/pytorch/issues/210537": {
    "comments": 0,
    "on": "2026-12-22",
+   "score": 5.0
+  },
+  "https://github.com/pytorch/pytorch/issues/210543": {
+   "comments": 1,
+   "on": "2026-12-23",
    "score": 5.0
   },
   "https://github.com/pytorch/pytorch/issues/210599": {
    "comments": 0,
    "on": "2026-12-22",
    "score": 4.0
-  },
-  "https://github.com/pytorch/pytorch/issues/210685": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/pytorch/pytorch/issues/210686": {
    "comments": 0,
@@ -666,10 +666,25 @@
    "on": "2026-12-22",
    "score": 4.0
   },
-  "https://github.com/pytorch/pytorch/issues/210723": {
+  "https://github.com/pytorch/pytorch/issues/210766": {
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 4.0
+  },
+  "https://github.com/pytorch/pytorch/issues/210897": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/pytorch/pytorch/issues/210943": {
+   "comments": 4,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/4473": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 4
   },
   "https://github.com/tile-ai/tilelang/issues/4568": {
    "comments": 2,
@@ -688,13 +703,13 @@
   },
   "https://github.com/tile-ai/tilelang/issues/4942": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/tile-ai/tilelang/issues/4946": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 3.0
   },
   "https://github.com/tile-ai/tilelang/issues/4947": {
    "comments": 1,
@@ -713,8 +728,8 @@
   },
   "https://github.com/tile-ai/tilelang/issues/5067": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/tile-ai/tilelang/issues/5069": {
    "comments": 1,
@@ -738,8 +753,8 @@
   },
   "https://github.com/tile-ai/tilelang/issues/5073": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/tile-ai/tilelang/issues/5074": {
    "comments": 1,
@@ -758,8 +773,8 @@
   },
   "https://github.com/tile-ai/tilelang/issues/5106": {
    "comments": 2,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/tile-ai/tilelang/issues/5136": {
    "comments": 1,
@@ -801,15 +816,25 @@
    "on": "2026-12-22",
    "score": 5.0
   },
+  "https://github.com/tile-ai/tilelang/issues/5154": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/5158": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
   "https://github.com/tile-ai/tilelang/issues/5169": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/tile-ai/tilelang/issues/5188": {
    "comments": 2,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/tile-ai/tilelang/issues/5193": {
    "comments": 2,
@@ -818,8 +843,8 @@
   },
   "https://github.com/tile-ai/tilelang/issues/5214": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 3.0
   },
   "https://github.com/tile-ai/tilelang/issues/5238": {
    "comments": 1,
@@ -891,9 +916,24 @@
    "on": "2026-12-22",
    "score": 5.0
   },
+  "https://github.com/tile-ai/tilelang/issues/5263": {
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/5264": {
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 4.0
+  },
   "https://github.com/tile-ai/tilelang/issues/5265": {
    "comments": 2,
    "on": "2026-12-22",
+   "score": 4.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/5266": {
+   "comments": 1,
+   "on": "2026-12-23",
    "score": 4.0
   },
   "https://github.com/tile-ai/tilelang/issues/5267": {
@@ -921,30 +961,50 @@
    "on": "2026-12-22",
    "score": 4.0
   },
-  "https://github.com/tile-ai/tilelang/issues/5387": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+  "https://github.com/tile-ai/tilelang/issues/5327": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 4.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/5388": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5
   },
   "https://github.com/tile-ai/tilelang/issues/5390": {
    "comments": 1,
    "on": "2026-12-22",
    "score": 4.0
   },
-  "https://github.com/tile-ai/tilelang/issues/5391": {
+  "https://github.com/tile-ai/tilelang/issues/5406": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/5412": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/5413": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/5415": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/triton-lang/triton/issues/12976": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/triton-lang/triton/issues/12981": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/triton-lang/triton/issues/13155": {
    "comments": 0,
@@ -953,13 +1013,13 @@
   },
   "https://github.com/triton-lang/triton/issues/13190": {
    "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/triton-lang/triton/issues/13217": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/triton-lang/triton/issues/13248": {
    "comments": 0,
@@ -981,25 +1041,35 @@
    "on": "2026-12-22",
    "score": 5.0
   },
+  "https://github.com/triton-lang/triton/issues/13315": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5
+  },
+  "https://github.com/triton-lang/triton/issues/13317": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 4
+  },
   "https://github.com/triton-lang/triton/issues/13348": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/triton-lang/triton/issues/13351": {
    "comments": 2,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/triton-lang/triton/issues/13361": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/triton-lang/triton/issues/13368": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/triton-lang/triton/issues/13381": {
    "comments": 0,
@@ -1008,13 +1078,13 @@
   },
   "https://github.com/triton-lang/triton/issues/13383": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/triton-lang/triton/issues/13385": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/triton-lang/triton/issues/13387": {
    "comments": 0,
@@ -1026,15 +1096,15 @@
    "on": "2026-12-22",
    "score": 5.0
   },
-  "https://github.com/triton-lang/triton/issues/13389": {
+  "https://github.com/triton-lang/triton/issues/13395": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
-  "https://github.com/triton-lang/triton/issues/13390": {
+  "https://github.com/triton-lang/triton/issues/13398": {
    "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/verl-project/verl/issues/9022": {
    "comments": 0,
@@ -1042,14 +1112,9 @@
    "score": 1.0
   },
   "https://github.com/verl-project/verl/issues/9161": {
-   "comments": 0,
-   "on": "2026-12-22",
+   "comments": 1,
+   "on": "2026-12-23",
    "score": 1.0
-  },
-  "https://github.com/verl-project/verl/issues/9278": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/verl-project/verl/issues/9357": {
    "comments": 2,
@@ -1057,9 +1122,9 @@
    "score": 4.0
   },
   "https://github.com/verl-project/verl/issues/9421": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 4.0
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/vllm-project/vllm/issues/72483": {
    "comments": 2,
@@ -1071,20 +1136,20 @@
    "on": "2026-12-22",
    "score": 2.0
   },
-  "https://github.com/vllm-project/vllm/issues/75952": {
-   "comments": 3,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76010": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
+  "https://github.com/vllm-project/vllm/issues/75894": {
+   "comments": 5,
+   "on": "2026-12-23",
+   "score": 4.0
   },
   "https://github.com/vllm-project/vllm/issues/76197": {
    "comments": 1,
    "on": "2026-12-22",
    "score": 4.0
+  },
+  "https://github.com/vllm-project/vllm/issues/76312": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
   },
   "https://github.com/vllm-project/vllm/issues/76696": {
    "comments": 1,
@@ -1111,25 +1176,10 @@
    "on": "2026-12-22",
    "score": 5.0
   },
-  "https://github.com/vllm-project/vllm/issues/76740": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76741": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
   "https://github.com/vllm-project/vllm/issues/76742": {
    "comments": 0,
    "on": "2026-12-22",
    "score": 5.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76743": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/vllm-project/vllm/issues/76744": {
    "comments": 0,
@@ -1140,11 +1190,6 @@
    "comments": 0,
    "on": "2026-12-22",
    "score": 5.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76746": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/vllm-project/vllm/issues/76747": {
    "comments": 0,
@@ -1161,20 +1206,10 @@
    "on": "2026-12-22",
    "score": 5.0
   },
-  "https://github.com/vllm-project/vllm/issues/76750": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
   "https://github.com/vllm-project/vllm/issues/76751": {
    "comments": 0,
    "on": "2026-12-22",
    "score": 5.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76752": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/vllm-project/vllm/issues/76756": {
    "comments": 0,
@@ -1185,16 +1220,6 @@
    "comments": 0,
    "on": "2026-12-22",
    "score": 5.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76759": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76760": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/vllm-project/vllm/issues/76761": {
    "comments": 0,
@@ -1216,30 +1241,10 @@
    "on": "2026-12-22",
    "score": 5.0
   },
-  "https://github.com/vllm-project/vllm/issues/76773": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
   "https://github.com/vllm-project/vllm/issues/76774": {
    "comments": 0,
    "on": "2026-12-22",
    "score": 5.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76776": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76777": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76778": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/vllm-project/vllm/issues/76779": {
    "comments": 1,
@@ -1251,45 +1256,20 @@
    "on": "2026-12-22",
    "score": 5.0
   },
-  "https://github.com/vllm-project/vllm/issues/76831": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
   "https://github.com/vllm-project/vllm/issues/76833": {
    "comments": 0,
    "on": "2026-12-22",
    "score": 5.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76843": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/vllm-project/vllm/issues/76850": {
    "comments": 0,
    "on": "2026-12-22",
    "score": 5.0
   },
-  "https://github.com/vllm-project/vllm/issues/76868": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
   "https://github.com/vllm-project/vllm/issues/76869": {
-   "comments": 1,
-   "on": "2026-12-22",
+   "comments": 2,
+   "on": "2026-12-23",
    "score": 4.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76899": {
-   "comments": 1,
-   "on": "2026-12-22",
-   "score": 6.0
-  },
-  "https://github.com/vllm-project/vllm/issues/76918": {
-   "comments": 0,
-   "on": "2026-12-22",
-   "score": 6.0
   },
   "https://github.com/vllm-project/vllm/issues/76947": {
    "comments": 1,
@@ -1300,6 +1280,36 @@
    "comments": 1,
    "on": "2026-12-22",
    "score": 4.0
+  },
+  "https://github.com/vllm-project/vllm/issues/77132": {
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 4.0
+  },
+  "https://github.com/vllm-project/vllm/issues/77135": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/vllm-project/vllm/issues/77140": {
+   "comments": 4,
+   "on": "2026-12-23",
+   "score": 3.0
+  },
+  "https://github.com/vllm-project/vllm/issues/77141": {
+   "comments": 1,
+   "on": "2026-12-23",
+   "score": 3.0
+  },
+  "https://github.com/vllm-project/vllm/issues/77170": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
+  },
+  "https://github.com/vllm-project/vllm/issues/77303": {
+   "comments": 0,
+   "on": "2026-12-23",
+   "score": 5.0
   }
  },
  "last_run": "2026-12-23",
