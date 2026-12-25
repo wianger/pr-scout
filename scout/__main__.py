@@ -74,10 +74,15 @@ def is_slow(c: dict, rules: dict) -> bool:
     return bool(a) and a["recent"] >= rules["min_newcomer_prs"] and a["answered"] / a["recent"] < rules["min_answered"]
 
 
+def ranked(cands: list[dict], rules: dict) -> list[dict]:
+    """近期没什么人审外部 PR 的仓库排在后面。"""
+    return sorted(cands, key=lambda c: (is_slow(c, rules), -c["score"], -c["resume"], -c["feasible"]))
+
+
 def pick(cands: list[dict], rules: dict) -> list[dict]:
-    """近期没什么人审外部 PR 的仓库排在后面，且只推一个。"""
+    """每个仓库限量；没什么人审的仓库只推一个。"""
     out, per_repo = [], Counter()
-    for c in sorted(cands, key=lambda c: (is_slow(c, rules), -c["score"], -c["resume"], -c["feasible"])):
+    for c in ranked(cands, rules):
         if c["score"] >= rules["min_score"] and per_repo[c["repo"]] < (1 if is_slow(c, rules) else rules["max_per_repo"]):
             per_repo[c["repo"]] += 1
             out.append(c)
@@ -93,7 +98,8 @@ def check(c: dict, cfg: dict, profile: str) -> dict:
     return {**v, "veto": llm.veto(v)}
 
 
-def find_issues(cfg: dict, state: dict, now: datetime, warnings: list[str]) -> list[dict]:
+def find_issues(cfg: dict, state: dict, now: datetime, warnings: list[str]) -> dict:
+    """items 是推荐的；near 是没被否决、只差 1 分以内的；stats 是这次筛了多少、为什么没过。"""
     rules = cfg["rules"]
     active = [r for r in cfg["repos"] if r["name"] in state["health"]
               and health.verdict(state["health"][r["name"]], rules, r.get("core", False))[0]]
@@ -144,20 +150,23 @@ def find_issues(cfg: dict, state: dict, now: datetime, warnings: list[str]) -> l
     for c in good:
         c["attention"] = attention[c["repo_conf"]["name"]]
     print(f"初评过线 {len(good)} 个，逐个复核")
-    out = []
+    out, near, reasons = [], [], Counter()
     for c, v in zip(good, ask_all(lambda c: check(c, cfg, profile), good, warnings, "复核"), strict=True):
         if not v:
             continue  # 没复核成功就不推，明天重来
         verdict = v["veto"] or ("复核分数不够" if v["score"] < rules["min_score"] else None)
         print(f"  {c['first']['score']:g} → {v['score']:g} {verdict or '通过'} {c['url']}")
+        r = c["repo_conf"]
         if verdict:
             remember(c, min(v["score"], rules["min_first_score"] - 1))
-            continue
-        r = c["repo_conf"]
-        out.append({**v, "repo": r["name"], "url": c["url"], "title": c["raw"]["title"], "jobs": r["jobs"], "policy": r.get("policy"),
+            reasons[verdict.split(" #")[0]] += 1
+            if v["veto"] or v["score"] < rules["min_score"] - 1:
+                continue
+        (near if verdict else out).append({**v, "repo": r["name"], "url": c["url"], "title": c["raw"]["title"], "jobs": r["jobs"], "policy": r.get("policy"),
                     "tried": "、".join(f"#{p['number']}" for p in issues.dead_prs(c["raw"])),
                     "health": state["health"][r["name"]], "attention": c["attention"]})
-    return pick(out, rules)
+    stats = {"candidates": len(cands), "judged": len(todo), "reviewed": len(good), "reasons": dict(reasons.most_common())}
+    return {"items": pick(out, rules), "near": ranked(near, rules)[:rules["max_near"]], "stats": stats}
 
 
 def ask_all(fn, xs: list, warnings: list[str], what: str) -> list:
@@ -256,7 +265,8 @@ def main() -> int:
         return 0
 
     measured = refresh_health(cfg, state, now, warnings)
-    items = find_issues(cfg, state, now, warnings)
+    found = find_issues(cfg, state, now, warnings)
+    items, near = found["items"], found["near"]
     todo = find_mine(cfg, state, now, warnings)
     before = follow_up(cfg, state, now, warnings)
     repos = None
@@ -270,7 +280,7 @@ def main() -> int:
     for w in warnings:
         print("警告：", w, file=sys.stderr)
 
-    html, text = render.render(items, todo, repos, warnings, today, before)
+    html, text = render.render(items, todo, repos, warnings, today, before, near, found["stats"])
     if args.dry_run:
         (ROOT / "preview.html").write_text(html, encoding="utf-8")
         if os.environ.get("GITHUB_ACTIONS"):  # 公开仓库的日志谁都能看，只打印分数和链接
@@ -282,12 +292,11 @@ def main() -> int:
         kept["health"], kept["judged"] = state["health"], state["judged"]
         save_state(kept, today)
         return 0
-    if items or todo or repos or warnings:
-        subject = f"PR Scout {today:%m-%d}：{len(items)} 个 issue" + (f"，{len(todo)} 个 PR 待处理" if todo else "")
-        mail.send(cfg["smtp"], subject, html, text)
-        print("邮件已发送")
-    else:
-        print("今天没有值得推送的")
+    # 没有推荐也发，不然分不清是没有还是程序坏了
+    subject = (f"PR Scout {today:%m-%d}：" + (f"{len(items)} 个 issue" if items else "没有过线的 issue")
+               + (f"，{len(near)} 个差一点" if near else "") + (f"，{len(todo)} 个 PR 待处理" if todo else ""))
+    mail.send(cfg["smtp"], subject, html, text)
+    print("邮件已发送")
     state["sent"].update({i["url"]: today.isoformat() for i in items})
     state["reminded"].update({f"{m['url']} {m['kind']}": today.isoformat() for m in todo})
     state["last_run"] = today.isoformat()

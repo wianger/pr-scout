@@ -14,7 +14,7 @@ from scout import github, health, issues, llm, mail, mine, render, review
 NOW = datetime(2026, 12, 22, tzinfo=UTC)
 RULES = {"starter_max_age_days": 180, "max_age_days": 30, "max_comments": 20, "claim_expires_days": 21,
          "min_newcomer_prs": 8, "min_merge_rate": 0.25, "min_merge_rate_core": 0.12, "min_score": 7, "min_first_score": 6, "max_judged": 2, "max_median_days": 21, "max_per_repo": 2, "max_items": 5,
-         "max_reviewed": 10, "min_answered": 0.3, "follow_up_days": 10}
+         "max_reviewed": 10, "max_near": 3, "min_answered": 0.3, "follow_up_days": 10}
 
 
 def ago(days):
@@ -298,7 +298,8 @@ class App(unittest.TestCase):
                 mock.patch.object(app.health, "attention", return_value={"recent": 20, "answered": 10}), \
                 mock.patch.dict(os.environ, PROFILE="p"):
             warnings = []
-            return app.find_issues(cfg, state, NOW, warnings), warnings
+            self.found = app.find_issues(cfg, state, NOW, warnings)
+            return self.found["items"], warnings
 
     def state(self):
         good = {"newcomer_prs": 20, "merge_rate": 0.4, "median_days": 4, "merged": 8}
@@ -327,6 +328,27 @@ class App(unittest.TestCase):
         state, found = self.state(), [{**issue(), "url": f"u{n}"} for n in (1, 2)]
         items, warnings = self.run_find(found, state, first, mock.Mock(side_effect=[OSError("down"), REVIEWED]))
         self.assertEqual((len(items), len(warnings), state["judged"]), (1, 1, {}))  # 没复核成的不推，明天重来
+
+    def test_near_misses(self):
+        found = [{**issue(), "url": f"u{n}"} for n in (1, 2, 3)]
+        second = mock.Mock(side_effect=lambda i, *a: {**REVIEWED, "score": {"u1": 6, "u2": 6, "u3": 5.5}[i["url"]], "can_verify": i["url"] != "u2"})
+        state = self.state()
+        with mock.patch.dict(RULES, max_judged=9):
+            items, _ = self.run_find(found, state, mock.Mock(return_value=JUDGED), second)
+        self.assertEqual((items, [x["url"] for x in self.found["near"]]), ([], ["u1"]))  # 被否决的、差得多的都不列
+        self.assertEqual(self.found["stats"], {"candidates": 3, "judged": 3, "reviewed": 3, "reasons": {"复核分数不够": 2, "没有条件验证": 1}})
+        self.assertEqual(len(state["judged"]), 3)
+
+    def test_mail_goes_out_even_with_nothing_to_recommend(self):
+        found = {"items": [], "near": [], "stats": {"candidates": 5, "judged": 0, "reviewed": 0, "reasons": {}}}
+        with mock.patch("sys.argv", ["scout"]), mock.patch.dict(os.environ, DEEPSEEK_API_KEY="k"), \
+                mock.patch.object(app, "refresh_health", return_value=False), mock.patch.object(app, "find_issues", return_value=found), \
+                mock.patch.object(app, "follow_up", return_value=[]), mock.patch.object(app, "find_mine", return_value=[]), \
+                mock.patch.object(app.mail, "send") as send, mock.patch.object(app, "save_state") as save:
+            self.assertEqual(app.main(), 0)
+        self.assertIn("没有过线的 issue", send.call_args[0][1])
+        self.assertIn("5 个候选", send.call_args[0][2])
+        save.assert_called_once()
 
     def test_follow_up(self):
         state = {"sent": {"a": "2026-12-20", "b": "2026-12-21", "c": "2026-12-19", "old": "2026-11-01"}, "judged": {"b": {"score": 4}}}
@@ -365,7 +387,14 @@ class App(unittest.TestCase):
         for part in ("x/z", "x/r", "https://e/1", "#9", "rebase", "#2805", "15/60", "https://e/2", "已有 PR #4"):
             self.assertIn(part, html)
             self.assertIn(part, text)
-        self.assertIn("没有新的 issue", render.render([], [todo], None, [], date(2026, 12, 22))[0])
+        near = {**item, "title": "n<i>", "url": "https://e/3", "risk": "维护者没回应<b>"}
+        stats = {"candidates": 152, "judged": 38, "reviewed": 15, "reasons": {"要先定方案": 7}}
+        html, text = render.render([], [todo], None, [], date(2026, 12, 22), near=[near], stats=stats)
+        for part in ("没有过线的 issue", "差一点的", "https://e/3", "维护者没回应", "152 个候选", "要先定方案 7 个"):
+            self.assertIn(part, html)
+            self.assertIn(part, text)
+        self.assertNotIn("n<i>", html)
+        self.assertNotIn("没回应<b>", html)
         with mock.patch("smtplib.SMTP_SSL") as smtp, mock.patch.dict(os.environ, SMTP_USER="a@b.c", SMTP_PASSWORD="p"):
             mail.send({"host": "h", "port": 465}, "主题", html, text)
             msg = smtp.return_value.__enter__.return_value.send_message.call_args[0][0]
@@ -374,7 +403,7 @@ class App(unittest.TestCase):
     def test_nothing_recorded_as_sent_when_mail_fails(self):
         with mock.patch("sys.argv", ["scout"]), mock.patch.dict(os.environ, DEEPSEEK_API_KEY="k"), \
                 mock.patch.object(app, "refresh_health", return_value=False), \
-                mock.patch.object(app, "find_issues", return_value=[]), \
+                mock.patch.object(app, "find_issues", return_value={"items": [], "near": [], "stats": None}), \
                 mock.patch.object(app, "follow_up", return_value=[]), \
                 mock.patch.object(app, "find_mine", return_value=[{"repo": "x/y", "number": 1, "title": "t", "url": "u", "kind": "ping", "todo": "d"}]), \
                 mock.patch.object(app.mail, "send", side_effect=RuntimeError("smtp")), \

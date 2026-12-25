@@ -17,6 +17,7 @@ max_items = 5
 max_per_repo = 2
 min_score = 7.0              # 复核后的综合分
 min_first_score = 6.0        # 初评达到这个分就进复核；同一个 issue 初评会上下浮动 1 分，所以放宽一点
+max_near = 3                 # “差一点的”（没被否决、差 1 分以内）最多列几个
 max_judged = 300             # 每次最多让模型读多少个
 max_reviewed = 60            # 初评过线后，每次最多复核多少个
 min_answered = 0.3           # 近三周外部 PR 有人回应的比例低于这个，就排到后面，每天最多推 1 个
