@@ -392,8 +392,8 @@
    "score": 4.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35179": {
-   "comments": 4,
-   "on": "2026-12-24",
+   "comments": 10,
+   "on": "2026-12-27",
    "score": 3.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35181": {
@@ -691,6 +691,46 @@
    "on": "2026-12-26",
    "score": 5.0
   },
+  "https://github.com/ggml-org/llama.cpp/issues/36007": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36029": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36037": {
+   "comments": 3,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36051": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36063": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 3.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36077": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 4.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36078": {
+   "comments": 1,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36082": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
   "https://github.com/kvcache-ai/Mooncake/issues/6257": {
    "comments": 11,
    "on": "2026-12-22",
@@ -855,6 +895,11 @@
    "comments": 1,
    "on": "2026-12-26",
    "score": 5.0
+  },
+  "https://github.com/llvm/llvm-project/issues/256619": {
+   "comments": 1,
+   "on": "2026-12-27",
+   "score": 4.0
   },
   "https://github.com/pytorch/pytorch/issues/207105": {
    "comments": 0,
@@ -1030,6 +1075,11 @@
    "comments": 1,
    "on": "2026-12-22",
    "score": 5.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/5090": {
+   "comments": 2,
+   "on": "2026-12-27",
+   "score": 3.0
   },
   "https://github.com/tile-ai/tilelang/issues/5092": {
    "comments": 2,
@@ -1281,6 +1331,26 @@
    "on": "2026-12-25",
    "score": 4.0
   },
+  "https://github.com/tile-ai/tilelang/issues/5447": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/5455": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/5457": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/tile-ai/tilelang/issues/5461": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 4.0
+  },
   "https://github.com/triton-lang/triton/issues/12971": {
    "comments": 0,
    "on": "2026-12-24",
@@ -1362,8 +1432,8 @@
    "score": 4.0
   },
   "https://github.com/triton-lang/triton/issues/13368": {
-   "comments": 0,
-   "on": "2026-12-23",
+   "comments": 1,
+   "on": "2026-12-27",
    "score": 5.0
   },
   "https://github.com/triton-lang/triton/issues/13381": {
@@ -1419,6 +1489,26 @@
   "https://github.com/triton-lang/triton/issues/13427": {
    "comments": 0,
    "on": "2026-12-26",
+   "score": 5.0
+  },
+  "https://github.com/triton-lang/triton/issues/13430": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/triton-lang/triton/issues/13438": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 4.0
+  },
+  "https://github.com/triton-lang/triton/issues/13440": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 4.0
+  },
+  "https://github.com/triton-lang/triton/issues/13441": {
+   "comments": 0,
+   "on": "2026-12-27",
    "score": 5.0
   },
   "https://github.com/verl-project/verl/issues/9010": {
@@ -1642,8 +1732,8 @@
    "score": 5.0
   },
   "https://github.com/vllm-project/vllm/issues/77303": {
-   "comments": 1,
-   "on": "2026-12-25",
+   "comments": 2,
+   "on": "2026-12-27",
    "score": 5.0
   },
   "https://github.com/vllm-project/vllm/issues/77318": {
@@ -1712,8 +1802,8 @@
    "score": 5.0
   },
   "https://github.com/vllm-project/vllm/issues/77852": {
-   "comments": 0,
-   "on": "2026-12-25",
+   "comments": 2,
+   "on": "2026-12-27",
    "score": 5.0
   },
   "https://github.com/vllm-project/vllm/issues/77942": {
@@ -1740,9 +1830,34 @@
    "comments": 1,
    "on": "2026-12-26",
    "score": 5.0
+  },
+  "https://github.com/vllm-project/vllm/issues/78186": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/vllm-project/vllm/issues/78237": {
+   "comments": 1,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/vllm-project/vllm/issues/78266": {
+   "comments": 1,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/vllm-project/vllm/issues/78316": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 5.0
+  },
+  "https://github.com/vllm-project/vllm/issues/78323": {
+   "comments": 0,
+   "on": "2026-12-27",
+   "score": 4.0
   }
  },
- "last_run": "2026-12-27",
+ "last_run": "2026-12-28",
  "reminded": {},
  "sent": {
   "https://github.com/ai-dynamo/nixl/issues/2918": "2026-12-23",
@@ -1752,6 +1867,8 @@
   "https://github.com/llvm/llvm-project/issues/253219": "2026-12-24",
   "https://github.com/llvm/llvm-project/issues/255124": "2026-12-22",
   "https://github.com/llvm/llvm-project/issues/255127": "2026-12-22",
+  "https://github.com/llvm/llvm-project/issues/256617": "2026-12-28",
+  "https://github.com/llvm/llvm-project/issues/256649": "2026-12-28",
   "https://github.com/pytorch/pytorch/issues/210579": "2026-12-22",
   "https://github.com/pytorch/pytorch/issues/210934": "2026-12-24",
   "https://github.com/tile-ai/tilelang/issues/4473": "2026-12-22",
@@ -1760,10 +1877,12 @@
   "https://github.com/tile-ai/tilelang/issues/5386": "2026-12-22",
   "https://github.com/tile-ai/tilelang/issues/5388": "2026-12-23",
   "https://github.com/tile-ai/tilelang/issues/5449": "2026-12-27",
+  "https://github.com/tile-ai/tilelang/issues/5456": "2026-12-28",
   "https://github.com/triton-lang/triton/issues/12957": "2026-12-22",
   "https://github.com/triton-lang/triton/issues/13315": "2026-12-23",
   "https://github.com/triton-lang/triton/issues/13317": "2026-12-23",
   "https://github.com/triton-lang/triton/issues/13322": "2026-12-22",
+  "https://github.com/triton-lang/triton/issues/13442": "2026-12-28",
   "https://github.com/vllm-project/vllm/issues/76846": "2026-12-22"
  }
 }
