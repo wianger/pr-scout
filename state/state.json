@@ -1,148 +1,148 @@
 {
  "health": {
   "LMCache/LMCache": {
-   "measured_at": "2026-12-22",
-   "median_days": 4.7,
-   "merge_rate": 0.274,
-   "merged": 20,
-   "newcomer_authors": 53,
-   "newcomer_prs": 73,
-   "still_open": 21
+   "measured_at": "2026-12-29",
+   "median_days": 6.2,
+   "merge_rate": 0.346,
+   "merged": 28,
+   "newcomer_authors": 65,
+   "newcomer_prs": 81,
+   "still_open": 23
   },
   "NVIDIA/Megatron-LM": {
-   "measured_at": "2026-12-22",
-   "median_days": 13.6,
-   "merge_rate": 0.2,
-   "merged": 14,
-   "newcomer_authors": 36,
-   "newcomer_prs": 70,
-   "still_open": 21
+   "measured_at": "2026-12-29",
+   "median_days": 16.1,
+   "merge_rate": 0.351,
+   "merged": 13,
+   "newcomer_authors": 34,
+   "newcomer_prs": 37,
+   "still_open": 22
   },
   "NVIDIA/TensorRT-LLM": {
-   "measured_at": "2026-12-22",
-   "median_days": 13.0,
-   "merge_rate": 0.111,
-   "merged": 3,
-   "newcomer_authors": 15,
-   "newcomer_prs": 27,
-   "still_open": 12
+   "measured_at": "2026-12-29",
+   "median_days": 32.1,
+   "merge_rate": 0.333,
+   "merged": 5,
+   "newcomer_authors": 14,
+   "newcomer_prs": 15,
+   "still_open": 8
   },
   "ai-dynamo/dynamo": {
-   "measured_at": "2026-12-22",
-   "median_days": 6.6,
-   "merge_rate": 0.684,
+   "measured_at": "2026-12-29",
+   "median_days": 15.9,
+   "merge_rate": 0.371,
    "merged": 13,
-   "newcomer_authors": 19,
-   "newcomer_prs": 19,
-   "still_open": 1
+   "newcomer_authors": 32,
+   "newcomer_prs": 35,
+   "still_open": 5
   },
   "ai-dynamo/nixl": {
-   "measured_at": "2026-12-22",
-   "median_days": 8.0,
-   "merge_rate": 0.388,
-   "merged": 19,
-   "newcomer_authors": 37,
+   "measured_at": "2026-12-29",
+   "median_days": 9.9,
+   "merge_rate": 0.469,
+   "merged": 23,
+   "newcomer_authors": 42,
    "newcomer_prs": 49,
-   "still_open": 16
+   "still_open": 11
   },
   "apache/tvm": {
-   "measured_at": "2026-12-22",
-   "median_days": 6.2,
-   "merge_rate": 0.185,
-   "merged": 10,
-   "newcomer_authors": 36,
-   "newcomer_prs": 54,
-   "still_open": 38
+   "measured_at": "2026-12-29",
+   "median_days": 2.0,
+   "merge_rate": 0.3,
+   "merged": 18,
+   "newcomer_authors": 40,
+   "newcomer_prs": 60,
+   "still_open": 35
   },
   "deepspeedai/DeepSpeed": {
-   "measured_at": "2026-12-22",
-   "median_days": 14.0,
-   "merge_rate": 0.458,
-   "merged": 27,
-   "newcomer_authors": 48,
-   "newcomer_prs": 59,
-   "still_open": 26
+   "measured_at": "2026-12-29",
+   "median_days": 9.6,
+   "merge_rate": 0.18,
+   "merged": 11,
+   "newcomer_authors": 42,
+   "newcomer_prs": 61,
+   "still_open": 36
   },
   "ggml-org/llama.cpp": {
-   "measured_at": "2026-12-22",
-   "median_days": 4.4,
-   "merge_rate": 0.293,
-   "merged": 24,
-   "newcomer_authors": 78,
-   "newcomer_prs": 82,
-   "still_open": 28
+   "measured_at": "2026-12-29",
+   "median_days": 4.1,
+   "merge_rate": 0.405,
+   "merged": 34,
+   "newcomer_authors": 83,
+   "newcomer_prs": 84,
+   "still_open": 25
   },
   "kvcache-ai/Mooncake": {
-   "measured_at": "2026-12-22",
-   "median_days": 3.5,
-   "merge_rate": 0.6,
-   "merged": 27,
+   "measured_at": "2026-12-29",
+   "median_days": 5.8,
+   "merge_rate": 0.471,
+   "merged": 24,
    "newcomer_authors": 43,
+   "newcomer_prs": 51,
+   "still_open": 22
+  },
+  "llvm/llvm-project": {
+   "measured_at": "2026-12-29",
+   "median_days": 4.8,
+   "merge_rate": 0.409,
+   "merged": 9,
+   "newcomer_authors": 21,
+   "newcomer_prs": 22,
+   "still_open": 7
+  },
+  "pytorch/pytorch": {
+   "measured_at": "2026-12-29",
+   "median_days": 13.5,
+   "merge_rate": 0.282,
+   "merged": 11,
+   "newcomer_authors": 29,
+   "newcomer_prs": 39,
+   "still_open": 18
+  },
+  "sgl-project/sglang": {
+   "measured_at": "2026-12-29",
+   "median_days": 2.2,
+   "merge_rate": 0.156,
+   "merged": 7,
+   "newcomer_authors": 40,
    "newcomer_prs": 45,
    "still_open": 17
   },
-  "llvm/llvm-project": {
-   "measured_at": "2026-12-22",
-   "median_days": 13.0,
-   "merge_rate": 0.4,
-   "merged": 6,
-   "newcomer_authors": 14,
-   "newcomer_prs": 15,
-   "still_open": 5
-  },
-  "pytorch/pytorch": {
-   "measured_at": "2026-12-22",
-   "median_days": 4.3,
-   "merge_rate": 0.327,
-   "merged": 17,
-   "newcomer_authors": 44,
-   "newcomer_prs": 52,
-   "still_open": 25
-  },
-  "sgl-project/sglang": {
-   "measured_at": "2026-12-22",
-   "median_days": 9.0,
-   "merge_rate": 0.105,
-   "merged": 6,
-   "newcomer_authors": 46,
-   "newcomer_prs": 57,
-   "still_open": 14
-  },
   "tile-ai/tilelang": {
-   "measured_at": "2026-12-22",
-   "median_days": 3.5,
-   "merge_rate": 0.385,
-   "merged": 25,
-   "newcomer_authors": 38,
-   "newcomer_prs": 65,
-   "still_open": 32
+   "measured_at": "2026-12-29",
+   "median_days": 9.8,
+   "merge_rate": 0.418,
+   "merged": 28,
+   "newcomer_authors": 53,
+   "newcomer_prs": 67,
+   "still_open": 27
   },
   "triton-lang/triton": {
-   "measured_at": "2026-12-22",
-   "median_days": 4.3,
-   "merge_rate": 0.292,
-   "merged": 14,
-   "newcomer_authors": 39,
-   "newcomer_prs": 48,
-   "still_open": 16
+   "measured_at": "2026-12-29",
+   "median_days": 1.5,
+   "merge_rate": 0.304,
+   "merged": 17,
+   "newcomer_authors": 49,
+   "newcomer_prs": 56,
+   "still_open": 23
   },
   "verl-project/verl": {
-   "measured_at": "2026-12-22",
-   "median_days": 2.7,
-   "merge_rate": 0.158,
-   "merged": 18,
-   "newcomer_authors": 80,
-   "newcomer_prs": 114,
-   "still_open": 54
+   "measured_at": "2026-12-29",
+   "median_days": 4.1,
+   "merge_rate": 0.114,
+   "merged": 12,
+   "newcomer_authors": 79,
+   "newcomer_prs": 105,
+   "still_open": 43
   },
   "vllm-project/vllm": {
-   "measured_at": "2026-12-22",
-   "median_days": 10.7,
-   "merge_rate": 0.169,
-   "merged": 11,
-   "newcomer_authors": 61,
-   "newcomer_prs": 65,
-   "still_open": 40
+   "measured_at": "2026-12-29",
+   "median_days": 16.4,
+   "merge_rate": 0.26,
+   "merged": 19,
+   "newcomer_authors": 70,
+   "newcomer_prs": 73,
+   "still_open": 43
   }
  },
  "judged": {
@@ -164,6 +164,21 @@
   "https://github.com/LMCache/LMCache/issues/7778": {
    "comments": 0,
    "on": "2026-12-25",
+   "score": 5.0
+  },
+  "https://github.com/LMCache/LMCache/issues/7853": {
+   "comments": 1,
+   "on": "2026-12-29",
+   "score": 4.0
+  },
+  "https://github.com/LMCache/LMCache/issues/7860": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 3.0
+  },
+  "https://github.com/LMCache/LMCache/issues/7872": {
+   "comments": 0,
+   "on": "2026-12-29",
    "score": 5.0
   },
   "https://github.com/NVIDIA/Megatron-LM/issues/10208": {
@@ -246,6 +261,11 @@
    "on": "2026-12-28",
    "score": 5.0
   },
+  "https://github.com/ai-dynamo/dynamo/issues/21626": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 3.0
+  },
   "https://github.com/ai-dynamo/nixl/issues/2903": {
    "comments": 0,
    "on": "2026-12-22",
@@ -284,6 +304,16 @@
   "https://github.com/ai-dynamo/nixl/issues/3057": {
    "comments": 0,
    "on": "2026-12-28",
+   "score": 4.0
+  },
+  "https://github.com/apache/tvm/issues/21148": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 4.0
+  },
+  "https://github.com/apache/tvm/issues/21170": {
+   "comments": 2,
+   "on": "2026-12-29",
    "score": 4.0
   },
   "https://github.com/deepspeedai/DeepSpeed/issues/9218": {
@@ -395,6 +425,11 @@
    "comments": 4,
    "on": "2026-12-22",
    "score": 3.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/34834": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 5.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35019": {
    "comments": 1,
@@ -547,8 +582,8 @@
    "score": 4.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35543": {
-   "comments": 6,
-   "on": "2026-12-28",
+   "comments": 10,
+   "on": "2026-12-29",
    "score": 4.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/35558": {
@@ -762,8 +797,8 @@
    "score": 2.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/36101": {
-   "comments": 0,
-   "on": "2026-12-28",
+   "comments": 1,
+   "on": "2026-12-29",
    "score": 4.0
   },
   "https://github.com/ggml-org/llama.cpp/issues/36109": {
@@ -784,6 +819,31 @@
   "https://github.com/ggml-org/llama.cpp/issues/36151": {
    "comments": 0,
    "on": "2026-12-28",
+   "score": 5.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36184": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 4.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36207": {
+   "comments": 3,
+   "on": "2026-12-29",
+   "score": 4.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36236": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 4.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36246": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 4.0
+  },
+  "https://github.com/ggml-org/llama.cpp/issues/36250": {
+   "comments": 1,
+   "on": "2026-12-29",
    "score": 5.0
   },
   "https://github.com/kvcache-ai/Mooncake/issues/6257": {
@@ -996,6 +1056,36 @@
    "on": "2026-12-28",
    "score": 5.0
   },
+  "https://github.com/llvm/llvm-project/issues/257176": {
+   "comments": 1,
+   "on": "2026-12-29",
+   "score": 4.0
+  },
+  "https://github.com/llvm/llvm-project/issues/257180": {
+   "comments": 1,
+   "on": "2026-12-29",
+   "score": 5.0
+  },
+  "https://github.com/llvm/llvm-project/issues/257182": {
+   "comments": 1,
+   "on": "2026-12-29",
+   "score": 5.0
+  },
+  "https://github.com/llvm/llvm-project/issues/257183": {
+   "comments": 1,
+   "on": "2026-12-29",
+   "score": 5.0
+  },
+  "https://github.com/llvm/llvm-project/issues/257186": {
+   "comments": 1,
+   "on": "2026-12-29",
+   "score": 5.0
+  },
+  "https://github.com/llvm/llvm-project/issues/257188": {
+   "comments": 1,
+   "on": "2026-12-29",
+   "score": 5.0
+  },
   "https://github.com/pytorch/pytorch/issues/207105": {
    "comments": 0,
    "on": "2026-12-22",
@@ -1110,6 +1200,21 @@
    "comments": 0,
    "on": "2026-12-28",
    "score": 4.0
+  },
+  "https://github.com/sgl-project/sglang/issues/60941": {
+   "comments": 4,
+   "on": "2026-12-29",
+   "score": 1.0
+  },
+  "https://github.com/sgl-project/sglang/issues/62681": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 5.0
+  },
+  "https://github.com/sgl-project/sglang/issues/62859": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 5.0
   },
   "https://github.com/tile-ai/tilelang/issues/4473": {
    "comments": 0,
@@ -1496,6 +1601,11 @@
    "on": "2026-12-28",
    "score": 4.0
   },
+  "https://github.com/tile-ai/tilelang/issues/5502": {
+   "comments": 1,
+   "on": "2026-12-29",
+   "score": 4.0
+  },
   "https://github.com/triton-lang/triton/issues/12971": {
    "comments": 0,
    "on": "2026-12-24",
@@ -1580,6 +1690,11 @@
    "comments": 1,
    "on": "2026-12-27",
    "score": 5.0
+  },
+  "https://github.com/triton-lang/triton/issues/13370": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 4.0
   },
   "https://github.com/triton-lang/triton/issues/13381": {
    "comments": 0,
@@ -1987,8 +2102,8 @@
    "score": 5.0
   },
   "https://github.com/vllm-project/vllm/issues/78266": {
-   "comments": 1,
-   "on": "2026-12-27",
+   "comments": 2,
+   "on": "2026-12-29",
    "score": 5.0
   },
   "https://github.com/vllm-project/vllm/issues/78316": {
@@ -2017,8 +2132,8 @@
    "score": 4.0
   },
   "https://github.com/vllm-project/vllm/issues/78401": {
-   "comments": 1,
-   "on": "2026-12-28",
+   "comments": 2,
+   "on": "2026-12-29",
    "score": 4.0
   },
   "https://github.com/vllm-project/vllm/issues/78486": {
@@ -2040,15 +2155,39 @@
    "comments": 0,
    "on": "2026-12-28",
    "score": 5.0
+  },
+  "https://github.com/vllm-project/vllm/issues/78689": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 5.0
+  },
+  "https://github.com/vllm-project/vllm/issues/78714": {
+   "comments": 1,
+   "on": "2026-12-29",
+   "score": 4.0
+  },
+  "https://github.com/vllm-project/vllm/issues/78839": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 4.0
+  },
+  "https://github.com/vllm-project/vllm/issues/78845": {
+   "comments": 0,
+   "on": "2026-12-29",
+   "score": 5.0
   }
  },
- "last_run": "2026-12-29",
+ "last_run": "2026-12-30",
  "reminded": {},
  "sent": {
   "https://github.com/ai-dynamo/nixl/issues/2918": "2026-12-23",
+  "https://github.com/apache/tvm/issues/21256": "2026-12-30",
+  "https://github.com/deepspeedai/DeepSpeed/issues/9449": "2026-12-30",
   "https://github.com/ggml-org/llama.cpp/issues/35562": "2026-12-23",
   "https://github.com/ggml-org/llama.cpp/issues/35911": "2026-12-26",
   "https://github.com/ggml-org/llama.cpp/issues/35967": "2026-12-27",
+  "https://github.com/ggml-org/llama.cpp/issues/36252": "2026-12-30",
+  "https://github.com/kvcache-ai/Mooncake/issues/7074": "2026-12-30",
   "https://github.com/llvm/llvm-project/issues/253219": "2026-12-24",
   "https://github.com/llvm/llvm-project/issues/255124": "2026-12-22",
   "https://github.com/llvm/llvm-project/issues/255127": "2026-12-22",
